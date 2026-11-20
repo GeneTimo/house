@@ -11,7 +11,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="container">
+  <header class="container" id="top">
     <a href="index_work.html" class="logo-link" aria-label="House of ROI — main page">
       <img class="logo" src="assets/logo_house_of_roi.svg" alt="House of ROI">
     </a>
@@ -22,7 +22,6 @@
     </button>
 
     <nav class="nav" id="main-nav" aria-label="Main">
-      <a href="index_work.html#clients" class="nav-link">CLIENTS</a>
       <a href="index_work.html#approach" class="nav-link">APPROACH</a>
       <a href="index_work.html#our-method" class="nav-link">METHOD</a>
       <a href="index_work.html#rules-of-the-house" class="nav-link">RULES OF THE HOUSE</a>
@@ -33,110 +32,146 @@
     <div class="legal-inner">
       <h1 class="legal-title" data-reveal>Terms of Use</h1>
       <div class="legal-text">
-        <p data-reveal>Effective date: [EFFECTIVE DATE]</p>
-        <p data-reveal>These Terms of Use (“Terms”) govern access to and use of the website located at thehouseofroi.com, including its pages, content, forms, and related online features (collectively, the “Site”). The Site is operated by Kingmaker LLC, a Wyoming limited liability company, operating under the House of ROI brand (“House of ROI,” “we,” “us,” or “our”).</p>
-        <p data-reveal>By accessing or using the Site, or by submitting any form on the Site, you agree to these Terms. If you do not agree, do not use the Site.</p>
-        <p data-reveal>Your use of the Site is also subject to our Privacy Policy, available at <a href="privacy-policy.html">thehouseofroi.com/privacy-policy.html</a> (the “Privacy Policy”), which is incorporated into these Terms by reference.</p>
-        <h2 class="legal-heading" data-reveal>1. Site purpose</h2>
-        <p data-reveal>House of ROI provides information concerning paid media, digital marketing, revenue optimization, business strategy, and related consulting services. Site content is provided for general informational and promotional purposes.</p>
-        <p data-reveal>The Site is not an offer to perform services and does not create a consultant-client, fiduciary, partnership, joint-venture, employment, agency, or other professional relationship. A client relationship begins only when Kingmaker LLC and the client execute a separate written agreement.</p>
-        <h2 class="legal-heading" data-reveal>2. Eligibility</h2>
-        <p data-reveal>You must be at least 18 years old and legally capable of entering into a binding agreement to use the Site. If you use the Site for an organization, you represent that you are authorized to act for that organization and bind it to these Terms.</p>
-        <h2 class="legal-heading" data-reveal>3. No professional advice</h2>
-        <p data-reveal>Site content does not constitute legal, tax, accounting, investment, financial, or other regulated professional advice. Marketing and business outcomes depend on numerous factors outside our control. You should obtain appropriate professional advice before acting on matters requiring specialized advice.</p>
-        <h2 class="legal-heading" data-reveal>4. No guaranteed results</h2>
-        <p data-reveal>Examples, estimates, projections, testimonials, case studies, benchmarks, and discussions of prior performance are illustrative only. They do not promise or guarantee any particular revenue, return on ad spend, lead volume, conversion rate, profitability, ranking, platform approval, account status, or other outcome.</p>
-        <p data-reveal>Results vary based on market conditions, offer quality, pricing, competition, budget, data, creative, website experience, sales execution, platform changes, client decisions, and other factors. Any specific performance commitments must appear in a separate written agreement signed by Kingmaker LLC.</p>
-        <h2 class="legal-heading" data-reveal>5. Permitted use</h2>
-        <p data-reveal>You may use the Site only for lawful, legitimate informational and business purposes. You may not:</p>
+        <p data-reveal>Effective date: November 20, 2026</p>
+        <p data-reveal>These Terms of Use (“Terms”) govern access to and use of thehouseofroi.com, including its pages, content, forms, downloads, and related online features (collectively, the “Site”).</p>
+        <p data-reveal>The Site is operated by Kingmaker LLC, a Wyoming limited liability company, operating under the House of ROI brand (“House of ROI,” “we,” “us,” or “our”).</p>
+        <p data-reveal>By expressly agreeing to these Terms (including by checking a box or submitting a form that links to them), or otherwise using the Site after receiving notice sufficient under applicable law to establish your agreement, you agree to these Terms. If you do not agree, do not use the Site.</p>
+        <h2 class="legal-heading" data-reveal>1. Website purpose and professional engagements</h2>
+        <p data-reveal>The Site provides information about paid media, digital marketing, revenue optimization, business strategy, and related consulting services.</p>
+        <p data-reveal>Site content is provided for general informational and promotional purposes. Visiting the Site, submitting a form, scheduling a discussion, or receiving preliminary information does not by itself create a client relationship or an obligation to provide services.</p>
+        <p data-reveal>A professional engagement begins only under a separate written agreement accepted by Kingmaker LLC and the client. That agreement governs the engagement, including its scope, fees, deliverables, confidentiality, intellectual property, data responsibilities, and liability. If it conflicts with these Terms concerning the engagement, the separate agreement controls.</p>
+        <h2 class="legal-heading" data-reveal>2. Eligibility and organizational use</h2>
+        <p data-reveal>The Site is intended for adults and business audiences. You must be at least 18 years old and legally capable of entering into an agreement to agree to these Terms.</p>
+        <p data-reveal>If you agree to these Terms on behalf of an organization, you represent that you have authority to bind it.</p>
+        <h2 class="legal-heading" data-reveal>3. Information and results</h2>
+        <p data-reveal>Site content is not legal, tax, accounting, investment, or other regulated professional advice. Obtain appropriate independent advice where needed.</p>
+        <p data-reveal>Case studies, testimonials, examples, forecasts, estimates, benchmarks, and discussions of previous performance do not guarantee any particular result. Actual outcomes depend on factors including market conditions, budgets, offers, competition, creative, technology, platform decisions, sales execution, and client actions.</p>
+        <p data-reveal>Unless expressly stated in a separate written agreement, we do not guarantee revenue, profit, return on advertising spend, lead volume, conversion rates, rankings, platform approval, account status, or another commercial outcome.</p>
+        <p data-reveal>Nothing in these Terms qualifies an express commitment made in a separate written client agreement.</p>
+        <h2 class="legal-heading" data-reveal>4. Permitted use</h2>
+        <p data-reveal>You may use the Site for lawful informational and business purposes, including evaluating our services for yourself or your organization.</p>
+        <p data-reveal>You may save or print a reasonable amount of publicly available content for personal reference or internal business evaluation. You may share links and reasonable excerpts with appropriate attribution, provided you preserve relevant proprietary notices and do not suggest our endorsement.</p>
+        <p data-reveal>Except as expressly permitted by these Terms or applicable law, you may not:</p>
         <ul data-reveal>
-          <li>Violate any applicable law or another person's rights.</li>
-          <li>Attempt to gain unauthorized access to the Site, its systems, accounts, or data.</li>
-          <li>Introduce malware, harmful code, automated attacks, or unreasonable traffic.</li>
-          <li>Scrape, harvest, crawl, index, or extract Site content or data through automated means, except for ordinary search-engine indexing that complies with our robots.txt file or as we expressly permit in writing.</li>
-          <li>Circumvent, ignore, or disable technical measures intended to restrict or control access, including robots.txt directives and rate limits.</li>
-          <li>Interfere with Site operation, security, or availability.</li>
-          <li>Impersonate another person or misrepresent your identity or affiliation.</li>
-          <li>Submit unlawful, infringing, deceptive, defamatory, confidential, sensitive, or harmful material.</li>
-          <li>Use Site content to train, fine-tune, benchmark, or populate an artificial-intelligence or machine-learning system without our written permission, except to the extent such restriction is prohibited by law.</li>
+          <li>Access nonpublic systems, accounts, or information without authorization.</li>
+          <li>Circumvent access controls or security measures.</li>
+          <li>Introduce malware, conduct attacks, or materially interfere with the Site.</li>
+          <li>Harvest personal information or use the Site for unlawful or deceptive activities.</li>
+          <li>Misrepresent your identity, affiliation, or authority.</li>
+          <li>Submit material that infringes another person’s rights or that you lack authority to disclose.</li>
+          <li>Republish, sell, sublicense, or commercially exploit substantial portions of Site content.</li>
+          <li>Use automated access in a materially disruptive manner or contrary to the permissions in Section 5.</li>
         </ul>
-        <p data-reveal>We may restrict or terminate access when we reasonably believe these Terms have been violated or the Site or another person may be harmed.</p>
-        <h2 class="legal-heading" data-reveal>6. Intellectual property</h2>
-        <p data-reveal>The Site and its original text, graphics, branding, layout, design, reports, frameworks, downloads, and other content are owned by or licensed to Kingmaker LLC and are protected by applicable intellectual-property laws.</p>
-        <p data-reveal>House of ROI and associated names, logos, slogans, and brand elements are trademarks, trade names, or other source identifiers of Kingmaker LLC. No license to use them is granted except as expressly stated.</p>
-        <p data-reveal>Subject to these Terms, we grant you a limited, revocable, nonexclusive, nontransferable license to view the Site and make a reasonable number of copies of publicly available content for your own internal, noncommercial evaluation. You may not reproduce, republish, sell, license, modify, distribute, publicly display, create derivative works from, or commercially exploit Site content without prior written permission.</p>
+        <p data-reveal>We may take reasonable measures to investigate misuse, protect the Site, and restrict access where necessary.</p>
+        <h2 class="legal-heading" data-reveal>5. Search engines and AI discovery</h2>
+        <p data-reveal>We permit legitimate search engines, AI-assisted search services, and user-directed digital assistants to access publicly available Site pages for indexing, retrieval, linking, and generating summaries or brief excerpts that help users discover or understand House of ROI.</p>
+        <p data-reveal>This permission includes reasonable temporary caching needed for those activities, subject to reasonable security measures, rate limits, and applicable machine-readable access instructions.</p>
+        <p data-reveal>It does not authorize access to nonpublic information, circumvention of security controls, collection of personal information, materially disruptive requests, wholesale republication, or false suggestions of endorsement.</p>
+        <p data-reveal>This permission does not grant a separate license to use Site content to train or fine-tune general-purpose AI models. We reserve all rights in the Site content, including the right to opt out of text and data mining under applicable law, and we may express that reservation through robots.txt or other machine-readable means. Rights, exceptions, and uses independently permitted by applicable law remain unaffected.</p>
+        <p data-reveal>Any other automated-access restriction in these Terms is subject to the permission in this section.</p>
+        <h2 class="legal-heading" data-reveal>6. Intellectual property, screenshots, and redistribution</h2>
+        <p data-reveal>The Site and its original content, branding, designs, frameworks, graphics, downloads, and other materials are owned by or licensed to Kingmaker LLC, except where otherwise indicated.</p>
+        <p data-reveal>House of ROI and its associated logos and brand elements are trademarks or other source identifiers of Kingmaker LLC. Third-party marks belong to their respective owners.</p>
+        <p data-reveal>No ownership rights transfer to you. Except for the permissions in these Terms or rights available under applicable law, use of our content or marks requires our prior written permission.</p>
+        <h3 class="legal-subheading" data-reveal>Screenshots, recordings, and redistribution</h3>
+        <p data-reveal>Except as permitted by Sections 4 and 5, our prior written permission, or applicable law, you may not publicly distribute, republish, license, sell, or use in promotional materials screenshots, screen recordings, images, or substantial extracts of the Site or its original content.</p>
+        <p data-reveal>You may make reasonable copies or screenshots for personal reference, internal business evaluation, accessibility, support, or recordkeeping. Do not remove proprietary notices or use our content to suggest an endorsement or affiliation that does not exist.</p>
+        <p data-reveal>Nothing in this section restricts fair use, lawful criticism or reporting, disclosures to advisers or authorities, evidence preservation, or another use protected by applicable law.</p>
         <h2 class="legal-heading" data-reveal>7. Submissions and feedback</h2>
-        <p data-reveal>Do not submit trade secrets, sensitive personal information, confidential campaign data, account credentials, or information you are not authorized to share through the Site.</p>
-        <p data-reveal>You retain ownership of information you submit. You grant us a nonexclusive license to host, store, copy, transmit, and use that information as reasonably necessary to respond to you, evaluate a potential engagement, operate and secure the Site, comply with law, and exercise or defend legal rights. Our handling of personal information is described in the Privacy Policy.</p>
-        <p data-reveal>If you voluntarily provide suggestions or feedback about the Site or our services, we may use them without restriction or compensation, provided we do not publicly identify you without permission.</p>
-        <h2 class="legal-heading" data-reveal>8. Communications</h2>
-        <p data-reveal>If you contact us, we may respond using the contact information you provide. If you separately opt in to promotional communications, we may send marketing messages subject to the Privacy Policy and applicable law.</p>
-        <p data-reveal>You may unsubscribe from promotional email using the link in the message. Administrative, security, transactional, or direct responses to your inquiries may still be sent when appropriate.</p>
-        <h2 class="legal-heading" data-reveal>9. Third-party services</h2>
-        <p data-reveal>The Site may link to or integrate third-party websites, platforms, scheduling tools, videos, analytics, advertising technologies, or other services. We do not control and are not responsible for third-party content, availability, security, terms, or privacy practices. A link or integration does not imply endorsement.</p>
-        <p data-reveal>Your dealings with a third party are between you and that third party. Review its terms and privacy notices before using its service.</p>
-        <h2 class="legal-heading" data-reveal>10. Site availability and changes</h2>
-        <p data-reveal>We may modify, suspend, withdraw, or discontinue any part of the Site at any time. We do not guarantee that the Site will be uninterrupted, error-free, secure, or compatible with every device or browser.</p>
-        <p data-reveal>We may correct errors and update content without notice. Site content may become incomplete or outdated, and we are not obligated to update it unless required by law.</p>
-        <h2 class="legal-heading" data-reveal>11. Disclaimer of warranties</h2>
-        <p data-reveal>TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE SITE AND ALL SITE CONTENT ARE PROVIDED “AS IS” AND “AS AVAILABLE.” KINGMAKER LLC DISCLAIMS ALL EXPRESS, IMPLIED, AND STATUTORY WARRANTIES, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, AVAILABILITY, SECURITY, AND RESULTS.</p>
-        <p data-reveal>WE DO NOT WARRANT THAT THE SITE WILL MEET YOUR REQUIREMENTS; THAT ACCESS WILL BE CONTINUOUS, TIMELY, SECURE, OR ERROR-FREE; OR THAT CONTENT OR RESULTS OBTAINED THROUGH THE SITE WILL BE ACCURATE, COMPLETE, OR RELIABLE.</p>
-        <p data-reveal>Some jurisdictions do not allow certain warranty exclusions, so some exclusions may not apply to you.</p>
+        <p data-reveal>Provide information that is accurate to the best of your knowledge and that you have authority to share.</p>
+        <p data-reveal>Do not submit passwords, payment-card details, government identifiers, sensitive personal information, confidential campaign data, trade secrets, or other information requiring special protection through public inquiry forms.</p>
+        <p data-reveal>You retain ownership of your submissions. You authorize us to receive, store, reproduce, transmit, and use them to handle your inquiry, evaluate potential work, manage business relationships, operate and improve the Site, conduct the activities described in our Privacy Policy where lawful, and comply with legal obligations.</p>
+        <p data-reveal>This authorization is not a license to publicly disclose confidential information or use your name, logo, or testimonial in publicity without appropriate permission.</p>
+        <p data-reveal>We may use voluntarily provided suggestions and general feedback to improve our business without compensation, subject to applicable privacy and confidentiality obligations.</p>
+        <h2 class="legal-heading" data-reveal>8. Privacy and communications</h2>
+        <p data-reveal>Our <a href="privacy-policy.html">Privacy Policy</a> describes how we collect, use, and disclose personal information.</p>
+        <p data-reveal>By providing contact information, you request or authorize communications reasonably connected with your inquiry or relationship with us. We may also send relevant business updates, insights, and offers where permitted by law, subject to applicable consent requirements and your marketing choices.</p>
+        <p data-reveal>You can unsubscribe from promotional email using the method in the message. We may still send direct responses and necessary administrative, transactional, security, or legal communications.</p>
+        <p data-reveal>Agreement to these Terms or acknowledgment of the Privacy Policy does not replace a separate consent that applicable law requires for a particular activity.</p>
+        <h2 class="legal-heading" data-reveal>9. Third-party services and links</h2>
+        <p data-reveal>The Site may contain links, embedded content, scheduling features, or other integrations supplied by third parties.</p>
+        <p data-reveal>Their independent services and practices are subject to their own terms and notices. A link or integration does not itself imply endorsement.</p>
+        <p data-reveal>We are not responsible for independent third-party content, services, or practices, except to the extent applicable law imposes responsibility on us. This section does not exclude our obligations concerning personal information we disclose to providers.</p>
+        <h2 class="legal-heading" data-reveal>10. Availability and changes</h2>
+        <p data-reveal>We may update, modify, suspend, or discontinue Site content or features.</p>
+        <p data-reveal>We do not promise uninterrupted availability or that every item of content will remain current. We may correct errors and take reasonable maintenance or security measures without advance notice.</p>
+        <h2 class="legal-heading" data-reveal>11. Warranty disclaimer</h2>
+        <p data-reveal>TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE SITE AND ITS CONTENT ARE PROVIDED “AS IS” AND “AS AVAILABLE.”</p>
+        <p data-reveal>KINGMAKER LLC DISCLAIMS IMPLIED OR STATUTORY WARRANTIES TO THE EXTENT THEY MAY LAWFULLY BE DISCLAIMED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT.</p>
+        <p data-reveal>WE DO NOT WARRANT THAT THE SITE WILL BE UNINTERRUPTED, ERROR-FREE, FREE OF HARMFUL COMPONENTS, OR SUITABLE FOR EVERY PARTICULAR PURPOSE.</p>
+        <p data-reveal>These disclaimers do not exclude express obligations under a separate client agreement or warranties that cannot lawfully be excluded.</p>
         <h2 class="legal-heading" data-reveal>12. Limitation of liability</h2>
-        <p data-reveal>TO THE MAXIMUM EXTENT PERMITTED BY LAW, KINGMAKER LLC AND ITS OWNERS, OFFICERS, EMPLOYEES, CONTRACTORS, AFFILIATES, LICENSORS, AND SERVICE PROVIDERS WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL DAMAGES; LOSS OF PROFITS, REVENUE, BUSINESS, DATA, GOODWILL, OR OPPORTUNITY; OR COST OF SUBSTITUTE SERVICES ARISING FROM OR RELATED TO THE SITE OR THESE TERMS, EVEN IF ADVISED OF THE POSSIBILITY.</p>
-        <p data-reveal>TO THE MAXIMUM EXTENT PERMITTED BY LAW, THEIR TOTAL AGGREGATE LIABILITY ARISING FROM OR RELATED TO THE SITE OR THESE TERMS WILL NOT EXCEED THE GREATER OF (A) THE AMOUNT YOU PAID KINGMAKER LLC SPECIFICALLY FOR ACCESS TO THE SITE DURING THE SIX MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM OR (B) US$100.</p>
-        <p data-reveal>These limitations do not exclude liability that cannot lawfully be excluded or limited. Liability arising from separately contracted consulting services is governed by the applicable written client agreement, not these Terms.</p>
-        <h2 class="legal-heading" data-reveal>13. Indemnification</h2>
-        <p data-reveal>To the extent permitted by law, you agree to defend, indemnify, and hold harmless Kingmaker LLC and its owners, officers, employees, contractors, and affiliates from third-party claims, damages, liabilities, judgments, losses, and reasonable costs arising from your unlawful use of the Site, your material violation of these Terms, or content you submit in violation of another person's rights.</p>
-        <p data-reveal>We may control the defense of an indemnified claim, and you agree to provide reasonable cooperation. You may not settle a claim in a manner that admits fault by or imposes obligations on an indemnified party without that party's written consent.</p>
-        <h2 class="legal-heading" data-reveal>14. Governing law and forum</h2>
-        <p data-reveal>These Terms and any dispute arising from or relating to these Terms or the Site are governed by the laws of the State of Wyoming, without regard to conflict-of-law rules that would apply another jurisdiction's law.</p>
-        <p data-reveal>Subject to any mandatory law that provides otherwise, you and Kingmaker LLC consent to the exclusive jurisdiction of the state courts located in Laramie County, Wyoming, and the United States District Court for the District of Wyoming. Each party waives objections based on personal jurisdiction, venue, or inconvenient forum in those courts.</p>
-        <p data-reveal>Nothing in this section prevents either party from seeking temporary or preliminary injunctive relief in a court of competent jurisdiction to protect intellectual property, confidential information, security, or systems pending resolution of a dispute.</p>
-        <h2 class="legal-heading" data-reveal>15. Class Action and Representative Action Waiver</h2>
-        <p data-reveal>TO THE FULLEST EXTENT PERMITTED BY LAW, YOU AND KINGMAKER LLC AGREE THAT ANY PROCEEDING TO RESOLVE OR LITIGATE ANY DISPUTE ARISING OUT OF OR RELATING TO THESE TERMS OR THE SITE WILL BE CONDUCTED SOLELY ON AN INDIVIDUAL BASIS. NEITHER YOU NOR KINGMAKER LLC WILL SEEK TO HAVE ANY DISPUTE HEARD AS A CLASS ACTION, REPRESENTATIVE ACTION, COLLECTIVE ACTION, OR PRIVATE ATTORNEY GENERAL ACTION. No proceeding will be joined, consolidated, or combined with another proceeding without the prior written consent of all parties to any such proceeding.</p>
-        <p data-reveal>If a court of competent jurisdiction determines that this section is unenforceable as to any claim or request for relief, that claim or request will be severed and heard in the courts identified in Section 14, and this section will continue to apply to all other claims.</p>
-        <h2 class="legal-heading" data-reveal>16. Time limit for claims</h2>
-        <p data-reveal>To the extent permitted by law, any claim arising from or relating to the Site or these Terms must be filed within one year after the claim accrued. Otherwise, the claim is permanently barred.</p>
-        <p data-reveal>This section does not shorten a limitations period that cannot lawfully be shortened.</p>
-        <h2 class="legal-heading" data-reveal>17. Changes to these Terms</h2>
-        <p data-reveal>We may update these Terms from time to time. The “Effective date” identifies the current version. Material changes will be communicated by a reasonably appropriate method, which may include a prominent Site notice.</p>
-        <p data-reveal>Changes apply prospectively when posted or on the stated effective date. If applicable law requires affirmative consent to a change, we will request it.</p>
-        <h2 class="legal-heading" data-reveal>18. General terms</h2>
-        <p data-reveal>These Terms, together with the Privacy Policy and other documents expressly incorporated by reference, constitute the entire agreement concerning use of the Site. They do not replace a separate written client agreement.</p>
-        <p data-reveal>If any provision is held invalid or unenforceable, it will be enforced to the maximum lawful extent and the remaining provisions will remain effective. Failure to enforce a provision is not a waiver.</p>
-        <p data-reveal>You may not assign these Terms without our written consent. We may assign them in connection with a merger, reorganization, financing, sale of assets, or transfer of the Site or business.</p>
-        <p data-reveal>Section headings are for convenience only. Provisions that by their nature should survive termination will survive, including intellectual-property, disclaimer, liability, indemnification, dispute, and general provisions.</p>
-        <h2 class="legal-heading" data-reveal>19. Contact</h2>
-        <p data-reveal>Kingmaker LLC<br>Operating under the House of ROI brand<br>Mailing address: [MAILING ADDRESS]<br>Legal email: [LEGAL EMAIL]</p>
+        <p data-reveal>TO THE MAXIMUM EXTENT PERMITTED BY LAW, KINGMAKER LLC AND ITS OWNERS, OFFICERS, EMPLOYEES, CONTRACTORS, AND LICENSORS WILL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES ARISING FROM THE SITE OR THESE TERMS, INCLUDING RESULTING LOSS OF PROFITS, BUSINESS OPPORTUNITIES, GOODWILL, OR DATA.</p>
+        <p data-reveal>TO THE MAXIMUM EXTENT PERMITTED BY LAW, THEIR TOTAL AGGREGATE LIABILITY ARISING FROM THE SITE OR THESE TERMS WILL NOT EXCEED THE GREATER OF:</p>
+        <ul data-reveal>
+          <li>US$100; or</li>
+          <li>The amount you paid Kingmaker LLC specifically for access to the Site during the six months preceding the event giving rise to the claim.</li>
+        </ul>
+        <p data-reveal>Amounts paid for separately contracted consulting services are not payments for Site access.</p>
+        <p data-reveal>These limitations do not apply to fraud, intentional misconduct, or other liability to the extent applicable law prohibits its exclusion or limitation. Liability concerning a professional engagement is governed by the relevant client agreement.</p>
+        <h2 class="legal-heading" data-reveal>13. Responsibility for misuse</h2>
+        <p data-reveal>To the extent permitted by law, you agree to indemnify Kingmaker LLC against third-party claims and reasonable resulting losses and expenses caused by your unlawful misuse of the Site, your material breach of these Terms, or your submission of material that infringes another person’s rights.</p>
+        <p data-reveal>This obligation does not apply to the extent a claim results from our own unlawful conduct or breach of our obligations.</p>
+        <p data-reveal>We will provide reasonable notice of a claim and reasonable opportunities to participate in its defense. Neither party may settle a claim in a way that admits fault or imposes obligations on the other without that party’s consent.</p>
+        <h2 class="legal-heading" data-reveal>14. Governing law and courts</h2>
+        <p data-reveal>These Terms and disputes concerning the Site are governed by Wyoming law, excluding its conflict-of-law rules, subject to applicable mandatory law.</p>
+        <p data-reveal>Unless applicable mandatory law requires otherwise, proceedings concerning these Terms or the Site must be brought in the state courts located in Laramie County, Wyoming, or, where federal subject-matter jurisdiction exists, the United States District Court for the District of Wyoming. Each party consents to personal jurisdiction in those courts.</p>
+        <p data-reveal>Either party may seek urgent protective relief in another court of competent jurisdiction where reasonably necessary to protect intellectual property, confidential information, or system security.</p>
+        <p data-reveal>A separate client agreement may establish different governing-law or dispute provisions for an engagement.</p>
+        <h2 class="legal-heading" data-reveal>15. Mandatory rights</h2>
+        <p data-reveal>These Terms do not exclude or restrict rights, remedies, liabilities, regulatory authority, or jurisdictional protections that applicable law does not permit the parties to exclude or restrict.</p>
+        <p data-reveal>The governing-law clause does not determine which privacy, advertising, or other mandatory laws apply to our activities.</p>
+        <p data-reveal>Nothing in these Terms prevents a person from contacting or cooperating with a regulator.</p>
+        <h2 class="legal-heading" data-reveal>16. Updates and general provisions</h2>
+        <p data-reveal>We may update these Terms prospectively. The effective date identifies the current version. We will provide additional notice or obtain agreement where required by applicable law.</p>
+        <p data-reveal>Changes to dispute provisions will not apply retroactively to a dispute of which a party already had actual notice.</p>
+        <p data-reveal>These Terms constitute the agreement concerning use of the Site, without replacing a separate client agreement.</p>
+        <p data-reveal>If a provision is unenforceable, the remaining provisions remain effective to the extent permitted by law. Failure to enforce a provision is not a waiver.</p>
+        <p data-reveal>We may transfer these Terms in connection with a merger, reorganization, or transfer of the relevant business or Site, subject to applicable law. Provisions that by their nature should survive termination will survive.</p>
+        <h2 class="legal-heading" data-reveal>17. Accessibility</h2>
+        <p data-reveal>We work to make the Site accessible and usable by people with disabilities. Our <a href="accessibility-statement.html">Accessibility Statement</a> describes our approach and how to report difficulty or request an alternative format. You can also email <a href="mailto:info@thehouseofroi.com">info@thehouseofroi.com</a>.</p>
+        <h2 class="legal-heading" data-reveal>18. Contact</h2>
+        <p data-reveal>Kingmaker LLC<br>Operating under the House of ROI brand<br>Mailing address:<br>30 North Gould Street, Ste N<br>Sheridan, WY 82801<br>United States</p>
+        <p data-reveal>Email: <a href="mailto:info@thehouseofroi.com">info@thehouseofroi.com</a></p>
       </div>
     </div>
   </main>
 
   <footer class="footer">
     <div class="footer-inner">
-      <div class="footer-top">
+      <div class="footer-brand">
         <a href="index_work.html" class="footer-logo" aria-label="House of ROI">
           <img src="assets/logo_house_of_roi.svg" alt="House of ROI">
         </a>
-        <nav class="footer-nav" aria-label="Footer">
-          <ul class="footer-nav-col">
-            <li><a href="index_work.html#clients" class="footer-link">CLIENTS</a></li>
-            <li><a href="index_work.html#approach" class="footer-link">APPROACH</a></li>
-          </ul>
-          <ul class="footer-nav-col">
-            <li><a href="index_work.html#our-method" class="footer-link">METHOD</a></li>
-            <li><a href="index_work.html#rules-of-the-house" class="footer-link">RULES OF THE HOUSE</a></li>
-          </ul>
-        </nav>
+        <ul class="footer-social" aria-label="Social media">
+          <li><a href="https://www.linkedin.com/company/the-house-of-roi" class="footer-social-link" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 800 800" aria-hidden="true" focusable="false"><path d="M727.63,0H72.37C32.4,0,0,32.4,0,72.37v655.26c0,39.97,32.4,72.37,72.37,72.37h655.26c39.97,0,72.37-32.4,72.37-72.37V72.37c0-39.97-32.4-72.37-72.37-72.37ZM247.55,690.77c0,11.63-9.43,21.06-21.06,21.06h-89.65c-11.63,0-21.06-9.43-21.06-21.06v-375.79c0-11.63,9.43-21.06,21.06-21.06h89.65c11.63,0,21.06,9.43,21.06,21.06v375.79ZM181.67,258.5c-47.03,0-85.16-38.13-85.16-85.16s38.13-85.16,85.16-85.16,85.16,38.13,85.16,85.16-38.13,85.16-85.16,85.16ZM716.04,692.47c0,10.69-8.67,19.36-19.36,19.36h-96.2c-10.69,0-19.36-8.67-19.36-19.36v-176.27c0-26.3,7.71-115.23-68.72-115.23-59.29,0-71.31,60.87-73.73,88.19v203.31c0,10.69-8.67,19.36-19.36,19.36h-93.04c-10.69,0-19.36-8.67-19.36-19.36v-379.19c0-10.69,8.67-19.36,19.36-19.36h93.04c10.69,0,19.36,8.67,19.36,19.36v32.79c21.98-32.99,54.65-58.45,124.21-58.45,154.04,0,153.15,143.91,153.15,222.98v181.88h0Z"/></svg></a></li>
+          <li><a href="https://x.com/house_of_roi" class="footer-social-link" target="_blank" rel="noopener" aria-label="X (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
+        </ul>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 House of ROI. All rights reserved.</p>
-        <nav class="footer-legal" aria-label="Legal">
-          <a href="terms-of-use.html" class="footer-legal-link">Terms of Use</a>
-          <a href="privacy-policy.html" class="footer-legal-link">Privacy Policy</a>
-        </nav>
+        <div class="footer-fine">
+          <p class="footer-copy"><span>© 2026 House of ROI™ is the trademark owned by Kingmaker LLC.</span> <span>All rights reserved.</span></p>
+        </div>
+        <div class="footer-side">
+          <nav class="footer-nav" aria-label="Footer">
+            <ul class="footer-nav-col">
+              <li><a href="index_work.html#approach" class="footer-link">APPROACH</a></li>
+              <li><a href="index_work.html#our-method" class="footer-link">METHOD</a></li>
+              <li><a href="index_work.html#rules-of-the-house" class="footer-link">RULES OF THE HOUSE</a></li>
+            </ul>
+          </nav>
+          <address class="footer-contact">
+            <a href="mailto:inquiries@thehouseofroi.com" class="footer-contact-email">inquiries@thehouseofroi.com</a>
+            <span class="footer-contact-address">30 North Gould Street, Ste N<br>Sheridan, WY 82801<br>United States</span>
+          </address>
+          <nav class="footer-legal" aria-label="Legal">
+            <a href="terms-of-use.html" class="footer-legal-link" aria-current="page">Terms of Use</a>
+            <a href="privacy-policy.html" class="footer-legal-link">Privacy Policy</a>
+            <a href="accessibility-statement.html" class="footer-legal-link">Accessibility Statement</a>
+          </nav>
+        </div>
       </div>
+      <a href="#top" class="footer-to-top" aria-label="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 14.5V2M2.5 7.5 8 2l5.5 5.5"/></svg></a>
     </div>
   </footer>
 
@@ -188,6 +223,18 @@
         lenis.on('scroll', ScrollTrigger.update);
         gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
         gsap.ticker.lagSmoothing(0);
+        // "Back to top" (footer button) through Lenis — a raw jump to #top
+        // fights Lenis's own scroll tracking. Focus moves to the header, so
+        // Tab continues from the top, as with the native jump.
+        document.querySelectorAll('a[href="#top"]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            var top = document.getElementById('top');
+            top.setAttribute('tabindex', '-1');
+            top.focus({ preventScroll: true });
+            lenis.scrollTo(0, { duration: 1.2 });
+          });
+        });
       }
 
       // What is on screen at load waits for the header's own entrance and

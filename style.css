@@ -1083,6 +1083,33 @@ body.theme-light .theme-bg {
 .clients-title {
   color: #fafafa;
   transition: none;
+  text-wrap: balance;
+}
+
+/* The asterisk after "Select Mandates and Experiences" — a link to the
+   footnote at the foot of the page (.footer-note). Its text for screen
+   readers, "(see note)", is visually hidden. */
+.footnote-ref {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.footnote-ref:hover {
+  opacity: 0.6;
+}
+
+.footnote-ref__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .our-method-list {
@@ -1359,9 +1386,35 @@ body.theme-light .theme-bg {
   transition: var(--theme-transition);
 }
 
-/* Footer — its own dark zone (below the inversion area), modelled on the
-   stella-test footer: logo left, link columns right, copyright below with
-   the legal links on the same line. */
+/* Contact — the last section, before the footer: the hero's CONTACT
+   button again, centred, as the page's closing call to action (in the
+   light zone here, so --fg / --bg make it dark on light). No load-time
+   entrance: it fades up with the scroll reveals instead (data-reveal on
+   its wrapper). The email and address themselves are in the footer. */
+.contact {
+  width: 100%;
+  background-color: transparent;
+  padding: 0 0 calc(var(--base) * 160 / 1440);
+}
+
+.contact-inner {
+  display: flex;
+  justify-content: center;
+  padding: 0 calc(var(--base) * 80 / 1440);
+}
+
+.contact-btn--end {
+  margin-top: 0;
+  opacity: 1;
+  animation: none;
+}
+
+/* Footer — its own dark zone (below the inversion area). Top row: the logo
+   with the social icons under it, and the back-to-top button opposite.
+   Below, two equal halves: the trademark line and (main page) the Clients
+   footnote on the left; the section links and contact details side by
+   side on the right, with the legal links under them. Both halves end on
+   the same bottom line. */
 .footer {
   width: 100%;
   background-color: #0a0a0a;
@@ -1369,26 +1422,27 @@ body.theme-light .theme-bg {
     calc(var(--base) * 32 / 1440);
 }
 
-/* Two-column grid: logo and copyright on the left, nav and legal links on
-   the right. The row wrappers (.footer-top / .footer-bottom) are
-   display: contents, so the legal links share the nav's column and line up
-   with it edge to edge. */
 .footer-inner {
   max-width: 1280px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand top"
+    "bottom bottom";
   column-gap: calc(var(--base) * 48 / 1440);
-  row-gap: calc(var(--base) * 56 / 1440);
+  row-gap: calc(var(--base) * 40 / 1440);
 }
 
-.footer-top {
-  display: contents;
+.footer-brand {
+  grid-area: brand;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: max(12px, calc(var(--base) * 20 / 1440));
 }
 
 .footer-logo {
-  justify-self: start;
-  align-self: start;
   display: inline-block;
 }
 
@@ -1398,10 +1452,102 @@ body.theme-light .theme-bg {
   display: block;
 }
 
-.footer-nav {
+/* LinkedIn and X — icons in the footer links' grey, white on hover. Each is
+   a 44px touch target around an 18px icon; the negative margin lines the
+   first icon up with the logo's left edge. */
+.footer-social {
+  list-style: none;
   display: flex;
-  gap: calc(var(--base) * 64 / 1440);
-  flex-shrink: 0;
+  gap: 4px;
+  margin-left: -13px;
+}
+
+.footer-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: rgb(150, 150, 150);
+  transition: color 0.3s ease;
+}
+
+.footer-social-link:hover {
+  color: #fafafa;
+}
+
+.footer-social-link svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Back to top — a round outlined button with a thin arrow, the site's
+   thin-line look (the CONTACT button, the menu icon), centred on the logo.
+   Last in the markup, so it is also the last Tab stop of the page. */
+.footer-to-top {
+  grid-area: top;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-top: calc((var(--base) * 40 / 1440 - 44px) / 2);
+  border: 1px solid rgba(250, 250, 250, 0.25);
+  border-radius: 50%;
+  color: rgb(150, 150, 150);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-to-top:hover {
+  color: #fafafa;
+  border-color: rgba(250, 250, 250, 0.6);
+}
+
+.footer-to-top svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+/* The two halves, bottom-aligned: neither ends lower than the other. */
+.footer-bottom {
+  grid-area: bottom;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(var(--base) * 48 / 1440);
+  align-items: end;
+}
+
+/* Left half: trademark line, footnote under it. */
+.footer-fine {
+  display: flex;
+  flex-direction: column;
+  gap: max(16px, calc(var(--base) * 24 / 1440));
+}
+
+/* Right half: a block as wide as its content, at the right edge — section
+   links and contact details side by side, the legal links under them
+   spread across the same width, so the first legal link starts where the
+   section links do and the last ends at the edge. */
+.footer-side {
+  justify-self: end;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    "nav contact"
+    "legal legal";
+  column-gap: calc(var(--base) * 64 / 1440);
+  row-gap: max(32px, calc(var(--base) * 48 / 1440));
+}
+
+.footer-nav {
+  grid-area: nav;
 }
 
 .footer-nav-col {
@@ -1411,7 +1557,10 @@ body.theme-light .theme-bg {
   gap: calc(var(--base) * 16 / 1440);
 }
 
+/* Block, so each row is exactly the link's own line (an inline link took
+   its list item's taller line and sat 2px lower than the email beside it). */
 .footer-link {
+  display: block;
   font-family: "Jost", sans-serif;
   font-weight: 400;
   font-style: normal;
@@ -1430,6 +1579,45 @@ body.theme-light .theme-bg {
   color: #fafafa;
 }
 
+/* Contact details: the email set like the section links beside it (same
+   size, line and grey, so the two columns start on one line), the postal
+   address under it like the trademark line. */
+.footer-contact {
+  grid-area: contact;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--base) * 16 / 1440);
+  font-style: normal;
+}
+
+.footer-contact-email {
+  font-family: "Jost", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 110%;
+  letter-spacing: 0.1em;
+  color: rgb(150, 150, 150);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-contact-email:hover {
+  color: #fafafa;
+}
+
+.footer-contact-address {
+  display: block;
+  font-family: "Jost", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 150%;
+  letter-spacing: 0.1em;
+  color: rgba(250, 250, 250, 0.5);
+}
+
 .footer-copy {
   font-family: "Jost", sans-serif;
   font-weight: 400;
@@ -1440,16 +1628,36 @@ body.theme-light .theme-bg {
   color: rgba(250, 250, 250, 0.5);
 }
 
-/* Bottom line: copyright left, legal links right, set like the copyright.
-   The links sit in the nav's column, flush right with it. */
-.footer-bottom {
-  display: contents;
+/* "All rights reserved." on a line of its own, as on the stub page; the
+   first line balanced when it wraps (no "LLC." left alone). */
+.footer-copy span {
+  display: block;
+  text-wrap: balance;
 }
 
+/* The Clients footnote (main page only) — the asterisk on the "Select
+   Mandates and Experiences" heading links here. Smaller than the
+   trademark line, same grey (5.1:1 on the footer). */
+.footer-note {
+  font-family: "Jost", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 160%;
+  letter-spacing: 0.02em;
+  color: rgba(250, 250, 250, 0.5);
+}
+
+/* Spread across the block's width (see .footer-side). Bottom-aligned, not
+   stretched: a stretched <button> centres its text, which dropped
+   "Pause motion" out of line with the links. */
 .footer-legal {
+  grid-area: legal;
   display: flex;
-  justify-content: flex-end;
-  gap: calc(var(--base) * 32 / 1440);
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px calc(var(--base) * 32 / 1440);
 }
 
 .footer-legal-link {
@@ -1466,6 +1674,25 @@ body.theme-light .theme-bg {
 
 .footer-legal-link:hover {
   color: #fafafa;
+}
+
+/* Below 1200px (zoomed desktops, phones on their side) the right half is
+   too narrow for the two columns: section links, contact details and
+   legal links stack, left-aligned in it. */
+@media (max-width: 1199px) {
+  .footer-side {
+    justify-self: stretch;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "nav"
+      "contact"
+      "legal";
+    row-gap: max(24px, calc(var(--base) * 40 / 1440));
+  }
+
+  .footer-legal {
+    justify-content: flex-start;
+  }
 }
 
 /* Legal pages (terms-of-use / privacy-policy) —
@@ -1540,6 +1767,71 @@ body.theme-light .theme-bg {
 
 .legal-text > .legal-heading + * {
   margin-top: max(12px, calc(var(--base) * 16 / 1440));
+}
+
+/* Subsections ("Information you provide", "Session replay"…): the text's
+   own Jost, a weight up and a size up, with air above and a tight gap
+   below, so they read as part of their numbered section. */
+.legal-subheading {
+  font-family: "Jost", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 140%;
+  letter-spacing: 0;
+  color: var(--fg);
+}
+
+.legal-text > * + .legal-subheading {
+  margin-top: max(28px, calc(var(--base) * 40 / 1440));
+}
+
+.legal-text > .legal-subheading + * {
+  margin-top: 8px;
+}
+
+/* Two-column tables (cookie categories, providers, legal grounds): the
+   header row as small caps labels like the Compare section's, each row's
+   name in the first column, thin rules between rows. */
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.legal-table th,
+.legal-table td {
+  padding: 14px 24px 14px 0;
+  text-align: left;
+  vertical-align: top;
+  font-family: "Jost", sans-serif;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: 0;
+  color: var(--fg);
+  border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent);
+}
+
+.legal-table th:last-child,
+.legal-table td:last-child {
+  padding-right: 0;
+}
+
+.legal-table thead th {
+  padding-top: 0;
+  padding-bottom: 10px;
+  border-top: none;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 140%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--fg) 60%, var(--bg));
+}
+
+.legal-table tbody th {
+  width: 36%;
+  font-weight: 500;
 }
 
 .legal-text ul {
@@ -2272,40 +2564,81 @@ button:focus-visible,
     text-wrap: balance;
   }
 
-  /* --- Footer: one left-aligned column instead of the desktop's two
-     (whose left column squeezed the copyright to a word per line) — logo,
-     the four section links as a list (44px rows, finger-sized), the legal
-     links, and the copyright last. --- */
+  /* --- Contact: the button, centred, before the footer. --- */
+  .contact {
+    padding: 0 0 88px;
+  }
+
+  .contact-inner {
+    padding: 0 var(--gutter);
+  }
+
+  /* --- Footer: one left-aligned column — logo and social icons with the
+     back-to-top button level with the logo, then the section links as a
+     list (44px rows, finger-sized), the contact details, the legal links,
+     the trademark line and the Clients footnote. --- */
   .footer {
     padding: 56px var(--gutter) 40px;
   }
 
   .footer-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 32px;
+    grid-template-columns: 1fr auto;
+    column-gap: 16px;
+    row-gap: 32px;
   }
 
   .footer-logo img {
     height: 32px;
   }
 
-  .footer-nav,
-  .footer-nav-col {
+  .footer-to-top {
+    margin-top: -6px; /* centred on the 32px logo */
+  }
+
+  /* The halves become one column: links and contacts first. */
+  .footer-bottom {
+    display: flex;
     flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .footer-fine {
+    gap: 24px;
+  }
+
+  .footer-side {
+    order: -1;
+    justify-self: stretch;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "nav"
+      "contact"
+      "legal";
+    row-gap: 32px;
+  }
+
+  .footer-nav-col {
     gap: 0;
   }
 
   /* Row height comes from the link's own padding — 14px + ~15px + 14px. */
   .footer-link {
-    display: block;
     padding: 14px 0;
   }
 
+  .footer-contact {
+    gap: 12px;
+  }
+
+  /* A 44px tap row; the padding hangs into the gaps around it. */
+  .footer-contact-email {
+    display: inline-block;
+    padding: 10px 0;
+    margin: -10px 0;
+  }
+
   .footer-legal {
-    order: 1;
-    flex-wrap: wrap;
     justify-content: flex-start;
     gap: 4px 24px;
     margin-top: -8px;
@@ -2314,10 +2647,6 @@ button:focus-visible,
   .footer-legal-link,
   .motion-toggle {
     padding: 10px 0;
-  }
-
-  .footer-copy {
-    order: 2;
   }
 
   /* The light-theme copy of a text block (see .theme-overlay-text) carries
@@ -2467,12 +2796,31 @@ button:focus-visible,
   }
 
   .venn-list-item {
-    padding: 20px 0;
     border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent);
   }
 
   .venn-list-item:first-child {
     border-top: none;
+  }
+
+  /* --- An accordion (the script under the Pillars section builds it):
+     each row is a button — the circle's name and a "+" — and a tap unfolds
+     the description under it. The fold animates the text's row from 0fr to
+     1fr, as in the Compare accordion; visibility keeps a folded text away
+     from screen readers. --- */
+  .venn-list-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 20px 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    color: var(--fg);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .venn-list-title {
@@ -2483,13 +2831,64 @@ button:focus-visible,
     color: var(--fg);
   }
 
+  /* "+" turning into "−": two 1px lines, the vertical one laid flat when
+     the row is open — the Compare accordion's icon. */
+  .venn-list-icon {
+    position: relative;
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: color-mix(in srgb, var(--fg) 65%, var(--bg));
+  }
+
+  .venn-list-icon::before,
+  .venn-list-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6.5px;
+    width: 14px;
+    height: 1px;
+    background-color: currentColor;
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .venn-list-icon::after {
+    transform: rotate(90deg);
+  }
+
+  .venn-list-item.is-open .venn-list-icon::after {
+    transform: rotate(0deg);
+  }
+
+  .venn-list-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.45s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0.45s;
+  }
+
+  .venn-list-item.is-open .venn-list-more {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.45s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s;
+  }
+
   .venn-list-text {
-    margin-top: 8px;
+    min-height: 0;
+    overflow: hidden;
     font-family: "Jost", sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 150%;
     color: color-mix(in srgb, var(--fg) 65%, var(--bg));
+  }
+
+  /* The gap under the text, inside the folding text so it folds away too. */
+  .venn-list-text::after {
+    content: "";
+    display: block;
+    height: 20px;
   }
 }
 
@@ -2600,15 +2999,20 @@ button:focus-visible,
     margin-top: 0;
   }
 
-  /* --- Footer: the desktop layout stays; its links get taller tap areas
-     (35px rows instead of 25px). --- */
+  /* --- Footer: the desktop layout, with taller tap areas — 35px rows for
+     the section and legal links, 44px for the email. --- */
   .footer-nav-col {
     gap: 0;
   }
 
   .footer-link {
+    padding: 10px 0;
+  }
+
+  .footer-contact-email {
     display: inline-block;
     padding: 10px 0;
+    margin: -10px 0;
   }
 
   .footer-legal-link,
@@ -2616,8 +3020,10 @@ button:focus-visible,
     padding: 10px 0;
   }
 
-  .footer-copy {
-    align-self: center;
+  /* The links' 10px tap padding hangs below the bottom line, so their text
+     stays level with the left half's last line. */
+  .footer-legal {
+    margin-bottom: -10px;
   }
 
   /* Keeps the light-theme copies pinned on their originals (see the same
@@ -2668,11 +3074,15 @@ button:focus-visible,
     transition: none;
   }
 
-  /* Compare accordion (phones): the texts unfold at once. */
+  /* Compare and Venn accordions (phones): the texts unfold at once. */
   .compare-grid.is-accordion .compare-point-more,
   .compare-grid.is-accordion .compare-point.is-open .compare-point-more,
   .compare-toggle::before,
-  .compare-toggle::after {
+  .compare-toggle::after,
+  .venn-list-more,
+  .venn-list-item.is-open .venn-list-more,
+  .venn-list-icon::before,
+  .venn-list-icon::after {
     transition: none;
   }
 
