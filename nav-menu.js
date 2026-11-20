@@ -1,7 +1,7 @@
 // Phone menu (< 640px): the header's links live in a full-screen overlay
 // opened by the menu button. From 640px up the button is hidden by CSS and
 // the links sit in the header as usual, so none of this is ever triggered.
-// Shared by index_work, terms-of-use and privacy-policy (same header).
+// Shared by every page with the site header (main page, legal pages, 404).
 (function () {
   var toggle = document.querySelector('.nav-toggle');
   var nav = toggle && document.getElementById(toggle.getAttribute('aria-controls'));

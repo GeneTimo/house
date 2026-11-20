@@ -5,257 +5,1618 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>House of ROI</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="https://use.typekit.net/xjk1jkt.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --base: min(100vw, 1440px);
-      --edge-gap: 120px;
-      --headline-size: clamp(22px, 7.5vw, 40px);
-      /* половина высоты блока Coming soon + by invitation only */
-      --text-half: calc(var(--headline-size) * 1.25);
-      --footer-gap: calc(4vh + env(safe-area-inset-bottom, 0px));
-    }
-
-    body {
-      background-color: #000000;
-      min-height: 100vh;
-    }
-
-    .stub {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: var(--edge-gap);
-      gap: 64px;
-    }
-
-    @keyframes stubIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .stub-logo {
-      width: 15vw;
-      height: auto;
-      opacity: 0;
-      animation: stubIn 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-    }
-
-    .stub-text-group {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--headline-size);
-      width: 90vw;
-    }
-
-    .stub-headline {
-      font-family: "futura-pt", sans-serif;
-      font-weight: 300;
-      font-style: normal;
-      font-size: var(--headline-size);
-      line-height: 100%;
-      letter-spacing: 0.2em;
-      color: #fafafa;
-      text-align: center;
-      text-transform: uppercase;
-      white-space: nowrap;
-      opacity: 0;
-      animation: stubIn 1s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
-    }
-
-    .stub-tagline {
-      font-family: "futura-pt", sans-serif;
-      font-weight: 400;
-      font-style: normal;
-      font-size: calc(var(--headline-size) * 0.5);
-      line-height: 100%;
-      letter-spacing: 0.32em;
-      color: #fafafa;
-      text-align: center;
-      text-transform: uppercase;
-      white-space: nowrap;
-      opacity: 0;
-      animation: stubIn 1s cubic-bezier(0.65, 0, 0.35, 1) 0.35s forwards;
-    }
-
-    /* От низа текстового блока до низа экрана: иконки по центру свободного места, копирайт внизу */
-    .stub-footer {
-      position: fixed;
-      left: 0;
-      right: 0;
-      top: calc(50% + var(--text-half));
-      bottom: var(--footer-gap);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .stub-socials {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      opacity: 0;
-      animation: stubIn 1s cubic-bezier(0.65, 0, 0.35, 1) 0.5s forwards;
-    }
-
-    .stub-social {
-      display: inline-flex;
-      transition: opacity 0.2s ease;
-    }
-
-    .stub-social img {
-      height: 17.6px;
-      width: auto;
-      display: block;
-    }
-
-    .stub-social--linkedin img {
-      height: 19.36px;
-    }
-
-    .stub-social:hover {
-      opacity: 0.6;
-    }
-
-    /* Фокус с клавиатуры: кольцо 2px цвета иконок с отступом 4px; на клик мышью не появляется */
-    .stub-social:focus-visible {
-      outline: 2px solid #fafafa;
-      outline-offset: 4px;
-    }
-
-    .stub-trademark {
-      padding: 0 16px;
-      font-family: "futura-pt", sans-serif;
-      font-weight: 400;
-      font-style: normal;
-      font-size: 0.75rem;
-      line-height: 1.5;
-      letter-spacing: 0.02em;
-      color: #ffffff;
-      text-align: center;
-      opacity: 0;
-      animation: stubIn 1s cubic-bezier(0.65, 0, 0.35, 1) 0.65s forwards;
-    }
-
-    /* каждое предложение — своя строка; если не влезает, переносится ровно, без «сирот» */
-    .stub-trademark span {
-      display: block;
-      text-wrap: balance;
-    }
-
-    @media (min-width: 640px) {
-      :root {
-        /* 40px, а не 36px: 640–767px — это экран 1280–1440 при зуме 200%,
-           и заголовок должен быть там вдвое больше своих десктопных 40px */
-        --headline-size: 40px;
-        --text-half: calc(var(--headline-size) * 1.25);
-        --footer-gap: 48px;
-      }
-
-      .stub-logo {
-        width: clamp(56px, calc(var(--base) * 5 / 100), 72px);
-      }
-
-      .stub-text-group {
-        width: auto;
-      }
-
-      .stub-tagline {
-        font-size: calc(var(--headline-size) * 0.5);
-      }
-    }
-
-    @media (min-width: 768px) {
-      :root {
-        --headline-size: 40px;
-        --text-half: calc((var(--headline-size) * 2 + 14px) / 2);
-      }
-
-      .stub-tagline {
-        font-size: 14px;
-      }
-    }
-
-    /* Низкие экраны (телефоны в ландшафте, десктоп при зуме 200%): ужимаем отступы и логотип */
-    @media (max-height: 500px) and (orientation: landscape) {
-      :root {
-        --edge-gap: 20px;
-        --text-half: calc(var(--headline-size) * 1.2);
-        --footer-gap: calc(12px + env(safe-area-inset-bottom, 0px));
-      }
-
-      .stub-logo {
-        width: auto;
-        height: clamp(28px, 10vh, 40px);
-      }
-
-      .stub-text-group {
-        gap: calc(var(--headline-size) * 0.8);
-      }
-
-      .stub-tagline {
-        font-size: calc(var(--headline-size) * 0.45);
-      }
-    }
-
-    /* Текст уменьшаем только на сенсорных экранах: на десктопе низкий экран — это зум,
-       и заголовок должен расти вместе с ним (WCAG 1.4.4) */
-    @media (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
-      :root {
-        --headline-size: clamp(20px, 7vh, 30px);
-      }
-    }
-
-    /* «Уменьшить движение» в системе: всё на месте сразу, без анимации появления */
-    @media (prefers-reduced-motion: reduce) {
-      .stub-logo,
-      .stub-headline,
-      .stub-tagline,
-      .stub-socials,
-      .stub-trademark {
-        animation: none;
-        opacity: 1;
-      }
-    }
-  </style>
+  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    // Always land on top on reload/navigation — don't let the browser
+    // restore whatever scroll position the page was at before. Exception: a
+    // link from another page to a section (e.g. /#our-method
+    // from the legal pages' nav) lands on that section — once, and never on
+    // a reload. The #section used to stay in the address, so every reload
+    // after such a link (pull-to-refresh on a phone, say) jumped back down
+    // to it. Now it's taken off the address right here, before the browser
+    // gets to scroll to it on its own (it does that after this script, so
+    // clearing the hash later wasn't enough); the section to land on, if
+    // any, is kept and scrolled to below.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    (function () {
+      var entry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var reload = entry ? entry.type === 'reload'
+        : !!(performance.navigation && performance.navigation.type === 1);
+      var landOn = !reload && location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : null;
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      window.addEventListener('pageshow', function (e) {
+        var target = !e.persisted && landOn && document.getElementById(landOn);
+        if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+        landOn = null; // coming back to this page later starts at the top
+      });
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/jost/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="stub">
-    <img class="stub-logo" src="assets/logo_house_of_roi.svg" alt="House of ROI">
-    <div class="stub-text-group">
-      <h1 class="stub-headline">Coming soon</h1>
-      <p class="stub-tagline">by invitation only</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="theme-bg" aria-hidden="true"></div>
+  <header class="container" id="top">
+    <img class="logo" src="assets/logo_house_of_roi.svg" alt="House of ROI">
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+    </button>
+
+    <nav class="nav" id="main-nav" aria-label="Main">
+      <a href="#approach" class="nav-link">APPROACH</a>
+      <a href="#our-method" class="nav-link">METHOD</a>
+      <a href="#rules-of-the-house" class="nav-link">RULES OF THE HOUSE</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+  <div class="container">
+    <section class="hero">
+      <!-- The headline only ever breaks one of three ways:
+             2 lines: Digital Marketing and Growth Media / as a Financial Obsession
+             3 lines: Digital Marketing / and Growth Media as / a Financial Obsession
+             4 lines: Digital Marketing / and Growth Media / as a Financial / Obsession
+           Built from five unbreakable chunks; each <br> belongs to the
+           layouts named in its classes, the others are hidden (style.css).
+           The script right below picks the fewest lines that fit, and each
+           line fades up on its own. -->
+      <h1 class="hero-title" data-lines="2">
+        <span class="hero-chunk hero-chunk--a">Digital Marketing</span>
+        <br class="hero-br hero-br--3 hero-br--4">
+        <span class="hero-chunk hero-chunk--b">and Growth Media</span>
+        <br class="hero-br hero-br--2 hero-br--4">
+        <span class="hero-chunk hero-chunk--c">as</span>
+        <br class="hero-br hero-br--3">
+        <span class="hero-chunk hero-chunk--d">a Financial</span>
+        <br class="hero-br hero-br--4">
+        <span class="hero-chunk hero-chunk--e">Obsession</span>
+      </h1>
+      <script>
+        // Fewest lines that fit: try 2, 3, 4 and keep the first layout whose
+        // chunks land on exactly that many lines (a chunk wrapping onto a
+        // line of its own means that layout is too wide here). Runs before
+        // the first paint, so the headline never shows in the wrong layout;
+        // Georgia and its fallbacks are system fonts, already there to
+        // measure. Re-picked on resize. offsetTop, not getBoundingClientRect:
+        // the fade-up's translate would throw the measure off mid-animation.
+        (function () {
+          var title = document.querySelector('.hero-title');
+          if (!title) return;
+          var chunks = title.querySelectorAll('.hero-chunk');
+          function linesUsed() {
+            var tops = [];
+            for (var i = 0; i < chunks.length; i++) {
+              var t = chunks[i].offsetTop;
+              var seen = false;
+              for (var j = 0; j < tops.length; j++) if (Math.abs(tops[j] - t) < 3) seen = true;
+              if (!seen) tops.push(t);
+            }
+            return tops.length;
+          }
+          function pick() {
+            for (var n = 2; n <= 4; n++) {
+              title.setAttribute('data-lines', n);
+              if (linesUsed() === n) return;
+            }
+            title.setAttribute('data-lines', 4); // narrower than any layout: 4 is the closest
+          }
+          pick();
+          var frame = 0;
+          window.addEventListener('resize', function () {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(pick);
+          });
+        })();
+      </script>
+      <p class="hero-subtitle">Media, data and AI deployed with <span class="no-break">investment-grade</span> rigor and a clear mandate: <br>growth objectives achieved at the highest level of capital efficiency.</p>
+      <a href="mailto:inquiries@thehouseofroi.com" class="contact-btn">CONTACT</a>
+    </section>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Digital Growth. Financial Discipline.</span>
+      <span class="ticker-item">Digital Growth. Financial Discipline.</span>
+      <span class="ticker-item">Digital Growth. Financial Discipline.</span>
+      <span class="ticker-item">Digital Growth. Financial Discipline.</span>
+      <span class="ticker-item">Digital Growth. Financial Discipline.</span>
+      <span class="ticker-item">Digital Growth. Financial Discipline.</span>
     </div>
+  </div>
+  <script>
+    // First screen: measures what sits above the hero (header + its top
+    // margin) and below it (the ticker with its margin) for the hero's
+    // min-height in style.css, so the hero fills the first screen exactly.
+    // Runs before the first paint; again on resize (the header scales with
+    // the width) and once the logo has its size. Layout positions only —
+    // the hero box itself is never transformed, and the ticker's height and
+    // margin aren't affected by its fade-in transform.
+    (function () {
+      var hero = document.querySelector('.hero');
+      var ticker = document.querySelector('.ticker');
+      if (!hero || !ticker) return;
+      var root = document.documentElement;
+      function measure() {
+        var heroBox = hero.getBoundingClientRect();
+        var wrapBottom = hero.parentElement.getBoundingClientRect().bottom;
+        var above = heroBox.top + window.scrollY;
+        var below = (wrapBottom - heroBox.bottom) +
+          parseFloat(getComputedStyle(ticker).marginTop) + ticker.offsetHeight;
+        root.style.setProperty('--hero-above', above + 'px');
+        root.style.setProperty('--hero-below', below + 'px');
+      }
+      measure();
+      var frame = 0;
+      window.addEventListener('resize', function () {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(measure);
+      });
+      window.addEventListener('load', measure);
+      var logo = document.querySelector('header .logo');
+      if (logo && !logo.complete) logo.addEventListener('load', measure);
+    })();
+  </script>
+
+  <section class="clients" id="clients">
+    <div class="clients-inner">
+      <h2 class="clients-title" data-reveal>Select Mandates and Experiences<a href="#mandates-note" class="footnote-ref"><span aria-hidden="true">*</span><span class="footnote-ref__label"> (see note)</span></a></h2>
+
+      <!-- Client names in Jost caps (the logo wall this replaced is archived
+           in _archive/clients-v1/). The names flow down the columns — 3 on
+           desktop, 2 from 899px down — so a short name never sits next to a
+           three-line one with a hole under it. Each keeps its own casing
+           here; the caps come from CSS (text-transform), so screen readers
+           and copy-paste get the real names. Each name is its own
+           data-reveal — see the Clients block in the GSAP script. -->
+      <ul class="clients-list">
+        <li class="client" data-reveal><span class="client-name">LVMH</span></li>
+        <li class="client" data-reveal><span class="client-name">Method</span></li>
+        <li class="client" data-reveal><span class="client-name">Dropbox</span></li>
+        <li class="client" data-reveal><span class="client-name">eos</span></li>
+        <li class="client" data-reveal><span class="client-name">The Maritime Financial Group</span></li>
+        <li class="client" data-reveal><span class="client-name">MIT Sloan School of Management</span></li>
+        <li class="client" data-reveal><span class="client-name">Everlane</span></li>
+        <li class="client" data-reveal><span class="client-name">Amazon Fashion</span></li>
+        <li class="client" data-reveal><span class="client-name">Franzia</span></li>
+        <li class="client" data-reveal><span class="client-name">Adobe Creative Cloud</span></li>
+        <li class="client" data-reveal><span class="client-name">Silicon Valley Bank</span></li>
+        <li class="client" data-reveal><span class="client-name">Drinkworks</span></li>
+        <li class="client" data-reveal><span class="client-name">Rutgers Business School</span></li>
+        <li class="client" data-reveal><span class="client-name">Boston College</span></li>
+        <li class="client" data-reveal><span class="client-name">Finular</span></li>
+        <li class="client" data-reveal><span class="client-name">dr.noze best</span></li>
+        <li class="client" data-reveal><span class="client-name">The Wine Group</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="efficiency" id="approach">
+    <div class="efficiency-inner">
+      <p class="efficiency-label" data-reveal>Engineered for<br>Capital Efficiency.</p>
+      <h2 class="efficiency-title" data-reveal>Media budgets are investment capital.<br class="phone-break"> We treat them accordingly.</h2>
+    </div>
+  </section>
+
+  <section class="insights">
+    <div class="insights-inner" data-reveal-group>
+      <article class="insight" data-reveal-item>
+        <div class="insight-image">
+          <!--
+            Four horizontal slider tracks (480x300 viewBox, same local space
+            as the stat chart) with a thumb on each. A cursor (the supplied
+            Cursor.svg, inlined) flies to a thumb, drags it to a new value,
+            then moves to the next — see initSliders() near the closing body tag, which
+            reuses the chart's cubicBezier ease and the same
+            "fly / hold / travel" rhythm. Thumb x-positions and the cursor's
+            x/y are set purely via inline style (left/top in %) every frame,
+            same technique as the chart's marker/tooltip.
+          -->
+          <div class="insight-sliders" data-anim>
+            <svg class="insight-sliders__lines" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <line class="insight-sliders__line" x1="30" y1="72" x2="450" y2="72" />
+              <line class="insight-sliders__line" x1="30" y1="124" x2="450" y2="124" />
+              <line class="insight-sliders__line" x1="30" y1="176" x2="450" y2="176" />
+              <line class="insight-sliders__line" x1="30" y1="228" x2="450" y2="228" />
+            </svg>
+            <div class="insight-sliders__thumb"></div>
+            <div class="insight-sliders__thumb"></div>
+            <div class="insight-sliders__thumb"></div>
+            <div class="insight-sliders__thumb"></div>
+            <svg class="insight-sliders__cursor" viewBox="0 0 25 29" aria-hidden="true">
+              <path d="M0.00530428 0.894335C-0.0719433 0.201224 0.713784 -0.252415 1.29013 0.152541L24.086 16.1694C24.6715 16.5808 24.4824 17.4814 23.7812 17.621L11.7163 20.0219C11.5291 20.0592 11.3614 20.1601 11.2423 20.3072L4.50378 28.6355C4.04893 29.1976 3.12984 28.9294 3.04978 28.2111L0.00530428 0.894335Z" fill="#cccccc" />
+            </svg>
+          </div>
+        </div>
+        <h3 class="insight-title">Institutional Marketing Discipline</h3>
+        <p class="insight-text">House of ROI operates at the intersection of winning strategy and sophisticated execution. We build performance engines that deliver structural value — combining campaign mastery with structured oversight designed to protect and scale return.</p>
+      </article>
+      <article class="insight" data-reveal-item>
+        <div class="insight-image">
+          <!--
+            Scatter plot on a 21-unit grid spanning x 30..450 / y 45..255 of
+            the same 480x300 viewBox the other two cards are drawn in. The
+            dots' resting positions below are the mockup's own, measured off
+            it rather than eyeballed; the two trend states they cycle through
+            live in initScatter() near the closing body tag.
+          -->
+          <div class="insight-scatter" data-anim>
+            <svg class="insight-scatter__grid" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <line class="insight-scatter__line" x1="30" y1="45" x2="30" y2="255" />
+              <line class="insight-scatter__line" x1="51" y1="45" x2="51" y2="255" />
+              <line class="insight-scatter__line" x1="72" y1="45" x2="72" y2="255" />
+              <line class="insight-scatter__line" x1="93" y1="45" x2="93" y2="255" />
+              <line class="insight-scatter__line" x1="114" y1="45" x2="114" y2="255" />
+              <line class="insight-scatter__line" x1="135" y1="45" x2="135" y2="255" />
+              <line class="insight-scatter__line" x1="156" y1="45" x2="156" y2="255" />
+              <line class="insight-scatter__line" x1="177" y1="45" x2="177" y2="255" />
+              <line class="insight-scatter__line" x1="198" y1="45" x2="198" y2="255" />
+              <line class="insight-scatter__line" x1="219" y1="45" x2="219" y2="255" />
+              <line class="insight-scatter__line" x1="240" y1="45" x2="240" y2="255" />
+              <line class="insight-scatter__line" x1="261" y1="45" x2="261" y2="255" />
+              <line class="insight-scatter__line" x1="282" y1="45" x2="282" y2="255" />
+              <line class="insight-scatter__line" x1="303" y1="45" x2="303" y2="255" />
+              <line class="insight-scatter__line" x1="324" y1="45" x2="324" y2="255" />
+              <line class="insight-scatter__line" x1="345" y1="45" x2="345" y2="255" />
+              <line class="insight-scatter__line" x1="366" y1="45" x2="366" y2="255" />
+              <line class="insight-scatter__line" x1="387" y1="45" x2="387" y2="255" />
+              <line class="insight-scatter__line" x1="408" y1="45" x2="408" y2="255" />
+              <line class="insight-scatter__line" x1="429" y1="45" x2="429" y2="255" />
+              <line class="insight-scatter__line" x1="450" y1="45" x2="450" y2="255" />
+              <line class="insight-scatter__line" x1="30" y1="45" x2="450" y2="45" />
+              <line class="insight-scatter__line" x1="30" y1="66" x2="450" y2="66" />
+              <line class="insight-scatter__line" x1="30" y1="87" x2="450" y2="87" />
+              <line class="insight-scatter__line" x1="30" y1="108" x2="450" y2="108" />
+              <line class="insight-scatter__line" x1="30" y1="129" x2="450" y2="129" />
+              <line class="insight-scatter__line" x1="30" y1="150" x2="450" y2="150" />
+              <line class="insight-scatter__line" x1="30" y1="171" x2="450" y2="171" />
+              <line class="insight-scatter__line" x1="30" y1="192" x2="450" y2="192" />
+              <line class="insight-scatter__line" x1="30" y1="213" x2="450" y2="213" />
+              <line class="insight-scatter__line" x1="30" y1="234" x2="450" y2="234" />
+              <line class="insight-scatter__line" x1="30" y1="255" x2="450" y2="255" />
+            </svg>
+            <div class="insight-scatter__dot" style="left: 15.417%; top: 70.667%;"></div>
+            <div class="insight-scatter__dot" style="left: 16.146%; top: 57.633%;"></div>
+            <div class="insight-scatter__dot" style="left: 21.188%; top: 70.667%;"></div>
+            <div class="insight-scatter__dot" style="left: 24.062%; top: 79.867%;"></div>
+            <div class="insight-scatter__dot" style="left: 41.062%; top: 74.367%;"></div>
+            <div class="insight-scatter__dot" style="left: 43.938%; top: 51.333%;"></div>
+            <div class="insight-scatter__dot" style="left: 46.833%; top: 60.567%;"></div>
+            <div class="insight-scatter__dot" style="left: 52.583%; top: 74.367%;"></div>
+            <div class="insight-scatter__dot" style="left: 55.479%; top: 60.567%;"></div>
+            <div class="insight-scatter__dot" style="left: 56.188%; top: 47.567%;"></div>
+            <div class="insight-scatter__dot" style="left: 59.083%; top: 24.5%;"></div>
+            <div class="insight-scatter__dot" style="left: 61.229%; top: 60.567%;"></div>
+            <div class="insight-scatter__dot" style="left: 61.958%; top: 33.733%;"></div>
+            <div class="insight-scatter__dot" style="left: 64.104%; top: 69.767%;"></div>
+            <div class="insight-scatter__dot" style="left: 67.729%; top: 47.567%;"></div>
+            <div class="insight-scatter__dot" style="left: 69.875%; top: 79%;"></div>
+            <div class="insight-scatter__dot" style="left: 70.604%; top: 33.733%;"></div>
+            <div class="insight-scatter__dot" style="left: 76.375%; top: 33.733%;"></div>
+            <div class="insight-scatter__dot" style="left: 79.25%; top: 42.933%;"></div>
+            <div class="insight-scatter__dot" style="left: 85.021%; top: 52.167%;"></div>
+          </div>
+        </div>
+        <h3 class="insight-title">Private Equity Logic for Digital Growth</h3>
+        <p class="insight-text">Growth capital is deployed with rigorous unit economics, structured testing, independent analysis protected from vendor-supplied materials and platform sales narratives, disciplined optimization across the full digital landscape.</p>
+      </article>
+      <article class="insight" data-reveal-item>
+        <div class="insight-image">
+          <!--
+            Per graph-curve-line.svg + the mockup — the line's "d" is that
+            file's path, rescaled from its native 668x202 viewBox into this
+            card's local 480x300 one (same 16:10 space the compass/stairs
+            cards use). Box top = +100, box bottom = -100 (per spec), so any
+            point's value is 100 - (y / 300) * 200 — read straight off the
+            live curve via path.getPointAtLength() in the script at the
+            bottom of the page, not hand-placed. Marker + tooltip share one
+            left/top (set by JS every frame); CSS transforms below split them
+            apart (marker centers on the point, tooltip floats a fixed gap
+            above it) so a single coordinate update moves both correctly at
+            any position on the curve — see the ping-pong loop in the
+            ROAS stat chart script near the closing body tag.
+          -->
+          <div class="insight-chart" data-anim aria-hidden="true">
+            <svg class="insight-chart__line" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <path class="insight-chart__path" d="M15.42,161.39 C86.92,244.06 135.62,220.24 186.01,188.39 C254.10,145.36 285.65,146.32 358.78,183.77 C432.82,221.69 466.65,104.44 466.65,104.44" />
+            </svg>
+            <span class="insight-chart__label"><span class="insight-chart__label-value">38%</span> RO<span class="insight-chart__label-kern">A</span>S</span>
+            <div class="insight-chart__marker" style="left: 21.7%; top: 72.7%;"></div>
+            <div class="insight-chart__tooltip" style="left: 21.7%; top: 72.7%;">38%</div>
+          </div>
+        </div>
+        <h3 class="insight-title">Investment-Grade <br>Rigor</h3>
+        <p class="insight-text">Every channel, every campaign, every dollar deployed defends its position with performance data. Our reporting answers the CFO's question: What did this capital drive? We don't manage marketing expenses; we manage media investment.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="compare">
+    <div class="compare-box">
+      <div class="compare-inner">
+      <p class="compare-intro" data-reveal>The standard agency model is an assembly line designed to process budgets. House of ROI is structured to generate business efficiencies and goal accomplishment.</p>
+
+      <div class="compare-grid" data-reveal-group data-reveal-cols="2">
+        <h3 class="compare-col-title" data-reveal-item>The Conventional Agency Model</h3>
+        <h3 class="compare-col-title" data-reveal-item>House of ROI Approach</h3>
+
+        <div class="compare-point" data-reveal-item>
+          <span class="compare-point-label">The Conventional Agency Model</span>
+          <h4 class="compare-point-title">Budget Deployment Focused.</h4>
+          <div class="compare-point-more"><p class="compare-point-text">Primary objective is exhausting allocated spend according to plan, regardless of real-time performance.</p></div>
+        </div>
+        <div class="compare-point" data-reveal-item>
+          <span class="compare-point-label">House of ROI Approach</span>
+          <h4 class="compare-point-title">Mandate-Driven.</h4>
+          <div class="compare-point-more"><p class="compare-point-text">Optimization governed strictly by business objectives — from awareness to acquisition and retention.</p></div>
+        </div>
+
+        <div class="compare-point" data-reveal-item>
+          <span class="compare-point-label">The Conventional Agency Model</span>
+          <h4 class="compare-point-title">Process-Driven Structure.</h4>
+          <div class="compare-point-more"><p class="compare-point-text">Layered account management and junior execution teams. The senior professionals who pitch rarely do the work.</p></div>
+        </div>
+        <div class="compare-point" data-reveal-item>
+          <span class="compare-point-label">House of ROI Approach</span>
+          <h4 class="compare-point-title">Principal-Led Implementation.</h4>
+          <div class="compare-point-more"><p class="compare-point-text">Direct access to practice leadership. Minimal layers between capital allocation and decision-making. Clients know who is managing their budget.</p></div>
+        </div>
+
+        <div class="compare-point" data-reveal-item>
+          <span class="compare-point-label">The Conventional Agency Model</span>
+          <h4 class="compare-point-title">Vendor Pleasing.</h4>
+          <div class="compare-point-more"><p class="compare-point-text">Recommendations shaped by platform sales relationships and self-referential industry best practices.</p></div>
+        </div>
+        <div class="compare-point" data-reveal-item>
+          <span class="compare-point-label">House of ROI Approach</span>
+          <h4 class="compare-point-title">Vendor Independence.</h4>
+          <div class="compare-point-more"><p class="compare-point-text">Zero reliance on platform sales narratives. We operate on an independent, structural understanding of platform algorithms to protect the client's capital, not the provider's relationship.</p></div>
+        </div>
+
+        <div class="compare-point" data-reveal-item>
+          <span class="compare-point-label">The Conventional Agency Model</span>
+          <h4 class="compare-point-title">"Set-and-Forget" Autopilot.</h4>
+          <div class="compare-point-more"><p class="compare-point-text">Heavy dependence on platform automation black boxes with limited oversight or intervention.</p></div>
+        </div>
+        <div class="compare-point" data-reveal-item>
+          <span class="compare-point-label">House of ROI Approach</span>
+          <h4 class="compare-point-title">Dynamic Intervention.</h4>
+          <div class="compare-point-more"><p class="compare-point-text">Rigorous human oversight combining automation with manual precision and ongoing monitoring to maintain control over the campaign's performance output.</p></div>
+        </div>
+
+        <div class="compare-point" data-reveal-item>
+          <span class="compare-point-label">The Conventional Agency Model</span>
+          <h4 class="compare-point-title">Marketing as Expense.</h4>
+          <div class="compare-point-more"><p class="compare-point-text">Managed as sunk cost with minimal accountability for capital efficiency and execution quality.</p></div>
+        </div>
+        <div class="compare-point" data-reveal-item>
+          <span class="compare-point-label">House of ROI Approach</span>
+          <h4 class="compare-point-title">Marketing as Investment.</h4>
+          <div class="compare-point-more"><p class="compare-point-text">Digital media managed as growth asset with real-time accountability and optimization.</p></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    // Compare on phones: an accordion. Each pair (conventional point + its
+    // House of ROI answer) shows only its labels and titles; tapping the pair
+    // — or its "+" button — unfolds both texts. The first pair starts open,
+    // so the pattern shows itself. Tapping inside an unfolded text doesn't
+    // fold it (reading isn't toggling). All the folding is CSS under 640px
+    // (see .compare-grid.is-accordion in style.css): on wider screens, and
+    // without this script, every text stays visible.
+    (function () {
+      var grid = document.querySelector('.compare-grid');
+      if (!grid) return;
+      var points = Array.prototype.filter.call(grid.children, function (el) {
+        return el.classList.contains('compare-point');
+      });
+      var phone = window.matchMedia('(max-width: 639px)');
+
+      function setUpPair(conv, roi, n) {
+        var mores = [conv, roi].map(function (p, k) {
+          var more = p.querySelector('.compare-point-more');
+          more.id = 'compare-more-' + n + '-' + k;
+          return more;
+        });
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'compare-toggle';
+        btn.setAttribute('aria-controls', mores[0].id + ' ' + mores[1].id);
+        btn.setAttribute('aria-label', 'Details: ' + roi.querySelector('.compare-point-title').textContent);
+        roi.appendChild(btn);
+
+        function set(open) {
+          conv.classList.toggle('is-open', open);
+          roi.classList.toggle('is-open', open);
+          btn.setAttribute('aria-expanded', String(open));
+        }
+        set(n === 0);
+
+        // One handler per point; a click on the button bubbles up to it.
+        [conv, roi].forEach(function (p) {
+          p.addEventListener('click', function (e) {
+            if (!phone.matches) return;
+            if (e.target.closest('.compare-point-more')) return;
+            set(!roi.classList.contains('is-open'));
+          });
+        });
+      }
+
+      for (var i = 0; i + 1 < points.length; i += 2) setUpPair(points[i], points[i + 1], i / 2);
+      grid.classList.add('is-accordion');
+    })();
+  </script>
+
+  <section class="our-method" id="our-method">
+    <div class="our-method-inner">
+      <h2 class="our-method-title" data-reveal>Our Method</h2>
+
+      <div class="our-method-list">
+        <div class="our-method-item" tabindex="0">
+          <svg class="our-method-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="16" y="16" width="6" height="6" rx="1"/>
+            <rect x="2" y="16" width="6" height="6" rx="1"/>
+            <rect x="9" y="2" width="6" height="6" rx="1"/>
+            <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/>
+            <path d="M12 12V8"/>
+          </svg>
+          <div class="our-method-item-text">
+            <div class="our-method-item-track">
+              <h3 class="our-method-item-title">Systems Thinking</h3>
+              <p class="our-method-item-desc">Every decision made in context of the full market<br class="desktop-break"> system — never a channel tactic in isolation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="our-method-item" tabindex="0">
+          <svg class="our-method-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
+            <path d="M9 13a4.5 4.5 0 0 0 3-4"/>
+            <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/>
+            <path d="M3.477 10.896a4 4 0 0 1 .585-.396"/>
+            <path d="M6 18a4 4 0 0 1-1.967-.516"/>
+            <path d="M12 13h4"/>
+            <path d="M12 18h6a2 2 0 0 1 2 2v1"/>
+            <path d="M12 8h8"/>
+            <path d="M16 8V5a2 2 0 0 1 2-2"/>
+            <circle cx="16" cy="13" r=".5"/>
+            <circle cx="18" cy="3" r=".5"/>
+            <circle cx="20" cy="21" r=".5"/>
+            <circle cx="20" cy="8" r=".5"/>
+          </svg>
+          <div class="our-method-item-text">
+            <div class="our-method-item-track">
+              <h3 class="our-method-item-title" id="our-method-fit">Human + Machine Intelligence</h3>
+              <p class="our-method-item-desc">AI accelerates the analysis. Every strategic call<br class="desktop-break"> is made, and owned, by a human.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="our-method-item" tabindex="0">
+          <svg class="our-method-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/>
+          </svg>
+          <div class="our-method-item-text">
+            <div class="our-method-item-track">
+              <h3 class="our-method-item-title">Full-Funnel Command</h3>
+              <p class="our-method-item-desc">Awareness to acquisition — one system built for<br class="desktop-break"> whatever the growth mandate requires.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="our-method-item" tabindex="0">
+          <svg class="our-method-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/>
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+          </svg>
+          <div class="our-method-item-text">
+            <div class="our-method-item-track">
+              <h3 class="our-method-item-title">Po<span class="kern-rt">r</span>tfolio-Level Allocation</h3>
+              <p class="our-method-item-desc">Budgets deployed and rebalanced across channels<br class="desktop-break"> the way capital moves across a portfolio.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="our-method-item" tabindex="0">
+          <svg class="our-method-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+            <path d="M21 3v5h-5"/>
+            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+            <path d="M8 16H3v5"/>
+          </svg>
+          <div class="our-method-item-text">
+            <div class="our-method-item-track">
+              <h3 class="our-method-item-title">Continuous Optimization</h3>
+              <p class="our-method-item-desc">No set-and-forget. Capital reallocated in<br class="desktop-break"> real time as performance data arrives.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- share-2 (Lucide): three linked nodes — cross-channel synergy,
+             not a single node/channel in isolation. -->
+        <div class="our-method-item" tabindex="0">
+          <svg class="our-method-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <path d="M8.59 13.51 15.42 17.49"/>
+            <path d="M15.41 6.51 8.59 10.49"/>
+          </svg>
+          <div class="our-method-item-text">
+            <div class="our-method-item-track">
+              <h3 class="our-method-item-title">Cross-Channel Orchestration</h3>
+              <p class="our-method-item-desc">Deep, current knowledge of how each platform's<br class="desktop-break"> algorithm actually behaves — deployed so every channel creates synergistic lift and actively reinforces the others.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pillars">
+    <div class="pillars-inner">
+      <div class="venn" data-reveal>
+        <div class="venn-circle venn-circle--marketing" tabindex="0">
+          <h3 class="venn-circle-title">Marketing Excellence</h3>
+          <p class="venn-circle-desc">We view media as a capital allocation task. Business objectives and strategic viability are put before platform tactics and dollar deployed defends its position with performance data to fulfill specific growth mandates.</p>
+        </div>
+        <div class="venn-circle venn-circle--financial" tabindex="0">
+          <h3 class="venn-circle-title">Financial Mindset</h3>
+          <p class="venn-circle-desc">We speak the language of the CFO because our primary metric is the KPI achievement and absolute reconciliation of capital to profit.</p>
+        </div>
+        <div class="venn-circle venn-circle--machine" tabindex="0">
+          <h3 class="venn-circle-title">Machine Intelligence</h3>
+          <p class="venn-circle-desc">Business objectives and strategic viability dictate the architecture, never platform tactics. Every touchpoint is engineered to fulfill specific growth mandates — capturing immediate efficiency while sustaining long-term market authority.</p>
+        </div>
+        <div class="venn-center" aria-hidden="true">
+          <img src="assets/logo_house_of_roi.svg" alt="House of ROI">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="method" id="rules-of-the-house">
+    <div class="method-inner">
+      <div class="method-content">
+        <h2 class="method-title" data-reveal>Rules of the House</h2>
+
+        <div class="method-list" data-reveal-group data-reveal-cols="2">
+          <div class="method-item" data-reveal-item>
+            <span class="method-number">01</span>
+            <div class="method-item-body">
+              <h3 class="method-item-title">In God We Trust. Everyone Else Brings Data.</h3>
+              <p class="method-item-text">We're proponents of data-driven decisions and have limited tolerance for self-referential advice, speculative best practices, "trust-me-bro" vendor efforts, or methodology without measurable validation.</p>
+            </div>
+          </div>
+
+          <div class="method-item" data-reveal-item>
+            <span class="method-number">02</span>
+            <div class="method-item-body">
+              <h3 class="method-item-title">We Tell the Truth.</h3>
+              <p class="method-item-text">We're focused on results, not process. Expect to hear the things that agencies prioritizing "client service" and internal politics are too afraid or shy to tell you. We are here to move the needle, not to be liked.</p>
+            </div>
+          </div>
+
+          <div class="method-item" data-reveal-item>
+            <span class="method-number">03</span>
+            <div class="method-item-body">
+              <h3 class="method-item-title">We're Not Taking Hostages.</h3>
+              <p class="method-item-text">Partnerships continue by performance, not inertia.</p>
+            </div>
+          </div>
+
+          <div class="method-item" data-reveal-item>
+            <span class="method-number">04</span>
+            <div class="method-item-body">
+              <h3 class="method-item-title">You Set the Destination. We Fly the Plane.</h3>
+              <p class="method-item-text">We'll focus on your objectives, not ours. But we don't operate by committee — we're not here to debate execution with unqualified voices, accommodate vendor agendas, or implement crowd-sourced strategy.</p>
+            </div>
+          </div>
+
+          <div class="method-item" data-reveal-item>
+            <span class="method-number">05</span>
+            <div class="method-item-body">
+              <h3 class="method-item-title">We Interview Clients Too.</h3>
+              <p class="method-item-text">Every engagement starts with mutual vetting. We evaluate budget adequacy, decision-making speed, organizational readiness, alignment with our cultural and ethical standards, and general market fit. Access is not automatic.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-label="Contact">
+    <div class="contact-inner" data-reveal>
+      <a href="mailto:inquiries@thehouseofroi.com" class="contact-btn contact-btn--end">CONTACT US</a>
+    </div>
+  </section>
+
   </main>
-  <footer class="stub-footer">
-    <div class="stub-socials">
-      <a class="stub-social" href="mailto:inquiries@thehouseofroi.com" aria-label="Email">
-        <img src="images/email.svg" alt="Email">
-      </a>
-      <a class="stub-social stub-social--linkedin" href="https://www.linkedin.com/company/the-house-of-roi" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <img src="images/linkedin-svgrepo-com.svg" alt="LinkedIn">
-      </a>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="footer-logo" aria-label="House of ROI — back to top">
+          <img src="assets/logo_house_of_roi.svg" alt="House of ROI">
+        </a>
+        <ul class="footer-social" aria-label="Social media">
+          <li><a href="https://www.linkedin.com/company/the-house-of-roi" class="footer-social-link" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 800 800" aria-hidden="true" focusable="false"><path d="M727.63,0H72.37C32.4,0,0,32.4,0,72.37v655.26c0,39.97,32.4,72.37,72.37,72.37h655.26c39.97,0,72.37-32.4,72.37-72.37V72.37c0-39.97-32.4-72.37-72.37-72.37ZM247.55,690.77c0,11.63-9.43,21.06-21.06,21.06h-89.65c-11.63,0-21.06-9.43-21.06-21.06v-375.79c0-11.63,9.43-21.06,21.06-21.06h89.65c11.63,0,21.06,9.43,21.06,21.06v375.79ZM181.67,258.5c-47.03,0-85.16-38.13-85.16-85.16s38.13-85.16,85.16-85.16,85.16,38.13,85.16,85.16-38.13,85.16-85.16,85.16ZM716.04,692.47c0,10.69-8.67,19.36-19.36,19.36h-96.2c-10.69,0-19.36-8.67-19.36-19.36v-176.27c0-26.3,7.71-115.23-68.72-115.23-59.29,0-71.31,60.87-73.73,88.19v203.31c0,10.69-8.67,19.36-19.36,19.36h-93.04c-10.69,0-19.36-8.67-19.36-19.36v-379.19c0-10.69,8.67-19.36,19.36-19.36h93.04c10.69,0,19.36,8.67,19.36,19.36v32.79c21.98-32.99,54.65-58.45,124.21-58.45,154.04,0,153.15,143.91,153.15,222.98v181.88h0Z"/></svg></a></li>
+          <li><a href="https://x.com/house_of_roi" class="footer-social-link" target="_blank" rel="noopener" aria-label="X (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-fine">
+          <p class="footer-copy"><span>© 2026 House of ROI™ is the trademark owned by Kingmaker LLC.</span> <span>All rights reserved.</span></p>
+          <p class="footer-note" id="mandates-note"><span aria-hidden="true">* </span>Past mandates delivered by principal across <span class="no-break">in-house</span>, agency, and independent advisory roles. All trademarks are the property of their respective owners and are used solely to describe historical professional engagements by the practice leadership. The listing does not claim any affiliation, sponsorship, or endorsement by these entities.</p>
+        </div>
+        <div class="footer-side">
+          <nav class="footer-nav" aria-label="Footer">
+            <ul class="footer-nav-col">
+              <li><a href="#approach" class="footer-link">APPROACH</a></li>
+              <li><a href="#our-method" class="footer-link">METHOD</a></li>
+              <li><a href="#rules-of-the-house" class="footer-link">RULES OF THE HOUSE</a></li>
+            </ul>
+          </nav>
+          <address class="footer-contact">
+            <a href="mailto:inquiries@thehouseofroi.com" class="footer-contact-email">inquiries@thehouseofroi.com</a>
+            <span class="footer-contact-address">30 North Gould Street, Ste N<br>Sheridan, WY 82801<br>United States</span>
+          </address>
+          <nav class="footer-legal" aria-label="Legal">
+            <a href="terms-of-use.html" class="footer-legal-link">Terms of Use</a>
+            <a href="privacy-policy.html" class="footer-legal-link">Privacy Policy</a>
+            <a href="accessibility-statement.html" class="footer-legal-link">Accessibility Statement</a>
+            <button class="motion-toggle" type="button"><span class="motion-toggle__label">Pause motion</span></button>
+          </nav>
+        </div>
+      </div>
+      <a href="#top" class="footer-to-top" aria-label="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 14.5V2M2.5 7.5 8 2l5.5 5.5"/></svg></a>
     </div>
-    <p class="stub-trademark"><span>© 2026 House of ROI™ is the trademark owned by Kingmaker LLC.</span> <span>All rights reserved.</span></p>
   </footer>
+
+  <script src="nav-menu.js"></script>
+
+  <script>
+    // Pillars on phones: each circle's name + description repeated next to
+    // the diagram (.venn-list, shown on phones only, upright or on their
+    // side — see style.css), as an accordion: only the names show, and a tap
+    // on a name (a button, with a "+") unfolds its description. All three
+    // start folded. Built from the circles, so the copy is edited in one
+    // place: the .venn-circle markup above. Runs before the reveal script
+    // (on load), so the items fade up with the rest of the page.
+    (function () {
+      var venn = document.querySelector('.venn');
+      if (!venn) return;
+      var list = document.createElement('div');
+      list.className = 'venn-list';
+      list.setAttribute('data-reveal-group', '');
+      venn.querySelectorAll('.venn-circle').forEach(function (circle, n) {
+        var item = document.createElement('div');
+        item.className = 'venn-list-item';
+        item.setAttribute('data-reveal-item', '');
+
+        var toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'venn-list-toggle';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-controls', 'venn-more-' + n);
+        var title = document.createElement('span');
+        title.className = 'venn-list-title';
+        title.textContent = circle.querySelector('.venn-circle-title').textContent;
+        var icon = document.createElement('span');
+        icon.className = 'venn-list-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        toggle.appendChild(title);
+        toggle.appendChild(icon);
+
+        var more = document.createElement('div');
+        more.className = 'venn-list-more';
+        more.id = 'venn-more-' + n;
+        var text = document.createElement('p');
+        text.className = 'venn-list-text';
+        text.textContent = circle.querySelector('.venn-circle-desc').textContent;
+        more.appendChild(text);
+
+        toggle.addEventListener('click', function () {
+          var open = !item.classList.contains('is-open');
+          item.classList.toggle('is-open', open);
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+
+        item.appendChild(toggle);
+        item.appendChild(more);
+        list.appendChild(item);
+      });
+      venn.parentNode.insertBefore(list, venn.nextSibling);
+    })();
+  </script>
+
+  <script>
+    // Content on hover or focus (WCAG 2.1 1.4.13): an Our Method line or a
+    // Venn circle swaps its title for a description while it is hovered or
+    // focused. Esc dismisses that description — the title comes back —
+    // without moving the pointer or the focus. It stays dismissed until the
+    // pointer leaves the line/circle or the focus moves out of it; the next
+    // hover or focus shows the description again. The CSS is next to
+    // .venn-circle:focus-visible in style.css.
+    (function () {
+      var items = document.querySelectorAll('.our-method-item, .venn-circle');
+      if (!items.length) return;
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        items.forEach(function (item) {
+          if (item.matches(':hover') || item.contains(document.activeElement)) {
+            item.classList.add('is-dismissed');
+          }
+        });
+      });
+      items.forEach(function (item) {
+        item.addEventListener('mouseleave', function () {
+          item.classList.remove('is-dismissed');
+        });
+        item.addEventListener('focusout', function (e) {
+          if (!item.contains(e.relatedTarget)) item.classList.remove('is-dismissed');
+        });
+      });
+    })();
+  </script>
+
+  <script>
+    // "Pause motion" (WCAG 2.2.2 Pause, Stop, Hide): stops the ticker and the
+    // three looping card animations for anyone who finds them distracting.
+    // The button sits in the footer's legal row. The choice is remembered in
+    // this browser.
+    // Under prefers-reduced-motion nothing loops in the first place, so the
+    // button is hidden (CSS).
+    // Each loop also stops while its card is off-screen and picks up where it
+    // left off when the card comes back — otherwise the three loops kept
+    // running for the rest of the visit, competing with the smooth scroll
+    // (Lenis runs on the same main thread) for every frame.
+    window.__motion = (function () {
+      var KEY = 'hor-motion-paused';
+      var loops = []; // { tl, el, onScreen }
+      var paused = false;
+      try { paused = localStorage.getItem(KEY) === '1'; } catch (e) {}
+      var buttons = document.querySelectorAll('.motion-toggle');
+      function sync(loop) {
+        if (paused || !loop.onScreen) loop.tl.pause(); else loop.tl.resume();
+      }
+      var io = 'IntersectionObserver' in window
+        ? new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              loops.forEach(function (loop) {
+                if (loop.el !== entry.target) return;
+                loop.onScreen = entry.isIntersecting;
+                sync(loop);
+              });
+            });
+          })
+        : null;
+      function apply() {
+        document.documentElement.classList.toggle('motion-paused', paused);
+        buttons.forEach(function (btn) {
+          btn.querySelector('.motion-toggle__label').textContent = paused ? 'Play motion' : 'Pause motion';
+        });
+        loops.forEach(sync);
+      }
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          paused = !paused;
+          try { localStorage.setItem(KEY, paused ? '1' : '0'); } catch (e) {}
+          apply();
+        });
+      });
+      apply();
+      // Each looping card timeline registers itself, with the element whose
+      // visibility gates it, when it starts. It starts on scrolling into
+      // view, so it counts as on-screen until the observer's first report.
+      return {
+        register: function (tl, el) {
+          var loop = { tl: tl, el: el, onScreen: true };
+          loops.push(loop);
+          sync(loop);
+          if (io && el) io.observe(el);
+        }
+      };
+    })();
+  </script>
+
+  <script>
+    // Clients: balanced columns without CSS columns. Safari mis-paints
+    // animated items inside CSS columns (see .clients-list.is-balanced in
+    // style.css), so the list becomes a column-wrapping flexbox and this
+    // sets its height: the lowest one at which the names, packed top to
+    // bottom, fit in --clients-cols columns — the same split CSS columns
+    // balance to. Re-run whenever a name changes size: window width, the
+    // 899px breakpoint (3 -> 2 columns), the web font arriving. If this
+    // script never runs, the CSS columns stay.
+    (function () {
+      var list = document.querySelector('.clients-list');
+      if (!list) return;
+      var items = list.children;
+
+      // How many columns the names need when no column may be taller than
+      // `limit`, packing each one under the previous until it doesn't fit.
+      function columnsNeeded(heights, limit) {
+        var used = 1, filled = 0;
+        for (var i = 0; i < heights.length; i++) {
+          if (filled > 0 && filled + heights[i] > limit + 0.5) { used++; filled = 0; }
+          filled += heights[i];
+        }
+        return used;
+      }
+
+      var lastHeight = '';
+      function balance() {
+        var cols = parseInt(getComputedStyle(list).getPropertyValue('--clients-cols'), 10) || 1;
+        var heights = [];
+        for (var i = 0; i < items.length; i++) heights.push(items[i].getBoundingClientRect().height);
+        if (!heights.length) return;
+
+        // Each column is a run of consecutive names, so the balanced height
+        // is one of the sums of such a run: try them from the smallest up.
+        var sums = [];
+        for (var a = 0; a < heights.length; a++) {
+          for (var s = 0, b = a; b < heights.length; b++) { s += heights[b]; sums.push(s); }
+        }
+        sums.sort(function (x, y) { return x - y; });
+        var tallest = Math.max.apply(null, heights);
+        var best = sums[sums.length - 1];
+        for (var k = 0; k < sums.length; k++) {
+          if (sums[k] < tallest) continue; // no column can be shorter than its tallest name
+          if (columnsNeeded(heights, sums[k]) <= cols) { best = sums[k]; break; }
+        }
+
+        // +1px: sub-pixel heights must never push the last name of a column
+        // over into the next one (no name is anywhere near 1px tall).
+        var h = Math.ceil(best) + 1 + 'px';
+        if (h !== lastHeight) { list.style.height = h; lastHeight = h; }
+        list.classList.add('is-balanced');
+      }
+
+      balance();
+      // A name's size changes with the list's width and with the font; the
+      // list's own height is set here, so watching the names can't loop.
+      if ('ResizeObserver' in window) {
+        var ro = new ResizeObserver(balance);
+        for (var i = 0; i < items.length; i++) ro.observe(items[i]);
+      } else {
+        window.addEventListener('resize', balance);
+        if (document.fonts) document.fonts.ready.then(balance);
+      }
+    })();
+  </script>
+
+  <script>
+    // Invert the whole page to a light theme once "Media budgets are
+    // investment capital…" scrolls into view. The flip is smooth via CSS
+    // transitions.
+    (function () {
+      // The light theme flips on as soon as .efficiency-title enters the
+      // screen — see the boundary-crossing observer below for how down vs.
+      // up scrolling is handled differently past this point.
+      var titles = document.querySelectorAll('.efficiency-title');
+      if (!titles.length) return;
+
+      // Paint-free text inversion: for every flip-zone text block, stack a
+      // dark-coloured clone exactly over the original and crossfade it via
+      // opacity. Opacity is composited and interpolated per-frame, so the text
+      // recolours perfectly in sync with the background — unlike a color
+      // transition (repaints) or mix-blend-mode (recomputes with lag).
+      var FLIP_TEXT = '.ticker-item, .clients-title, .client-name, .efficiency-label, .efficiency-title, .insight-title, .insight-text';
+      document.querySelectorAll(FLIP_TEXT).forEach(function (el) {
+        // The copy is a <span> with the same classes and content, not a
+        // cloneNode() of the element: a cloned <h2>/<p> ended up nested in
+        // the original <h2>/<p> — invalid nesting (WCAG 2.1 4.1.1). The
+        // typography all comes from the classes, so it looks the same. Only
+        // classes and content are copied: no id, no inline style (the
+        // position:relative set below would beat the overlay's absolute),
+        // no reveal hooks (it isn't a reveal trigger of its own).
+        var clone = document.createElement('span');
+        clone.className = el.className;
+        clone.innerHTML = el.innerHTML;
+        if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+        clone.classList.add('theme-overlay-text');
+        clone.setAttribute('aria-hidden', 'true');
+        clone.inert = true; // a link inside (the Clients asterisk) stays out of Tab
+        el.appendChild(clone);
+      });
+
+      // Single boundary, not per-section tracking: the page is light exactly
+      // while the top of .efficiency-title is above the bottom edge of the
+      // screen — so it turns light when scrolling DOWN brings the title onto
+      // the screen, stays light all the way through .insights/.compare/
+      // .method (nothing below the boundary can turn it off), and goes back
+      // dark when scrolling UP takes the title below the screen again.
+      // Read from the live scroll position on every scroll, not from an
+      // IntersectionObserver crossing: a jump (Tab to an element far down,
+      // a "back to top" link, Home/End) can carry the title from one side
+      // of the screen to the other without it ever being on screen, and the
+      // observer then never fired — the page stayed dark below the boundary
+      // or light at the top.
+      var boundary = titles[0];
+      function syncTheme() {
+        document.body.classList.toggle('theme-light', boundary.getBoundingClientRect().top < window.innerHeight);
+      }
+      window.addEventListener('scroll', syncTheme, { passive: true });
+      window.addEventListener('resize', syncTheme);
+      // A link from another page (/#our-method) lands past the
+      // boundary — check again once the landing scroll (pageshow, in <head>)
+      // is done.
+      window.addEventListener('pageshow', syncTheme);
+      syncTheme();
+    })();
+  </script>
+
+  <script>
+    // The nav links' page-load entrance (see @keyframes navLinkIn) uses
+    // animation-fill-mode: forwards, which keeps outranking the plain
+    // :hover opacity rule in the cascade even after the animation is long
+    // done. Dropping the animation once it ends hands opacity control back
+    // to the stylesheet's normal (non-animation) rules.
+    document.querySelectorAll('.nav-link').forEach(function (link) {
+      link.addEventListener('animationend', function () {
+        link.style.animation = 'none';
+      }, { once: true });
+    });
+  </script>
+
+  <script>
+    // Sizes every "Our Method" line identically, calibrated so the longest
+    // line (Human + Machine Intelligence) spans the full row width. The
+    // result is stored as a unitless scale factor multiplying the base
+    // font-size (see .our-method-item-title), so it stays correct on resize
+    // without re-measuring — every dimension involved is --base-relative,
+    // so the ratio between them is viewport-independent.
+    // Below 1280px the lines wrap at a fixed px size (see the max-width:
+    // 1279px block in the stylesheet) — nothing to fit, and measuring there
+    // would read the wrapped line. Fit once at ≥1280 (the ratio holds at any
+    // width from then on), including when a zoom-out or resize first gets
+    // the page there.
+    var methodFitWide = window.matchMedia('(min-width: 1280px)');
+    function fitMethodLine() {
+      if (!methodFitWide.matches) return;
+      if (document.documentElement.style.getPropertyValue('--method-fit-scale')) return;
+      var el = document.getElementById('our-method-fit');
+      if (!el) return;
+      // Measured via canvas rather than el.scrollWidth: with overflow:visible
+      // (the default, and what we want for the final fitted state) browsers
+      // don't reliably grow scrollWidth to the true nowrap content width, so
+      // it under-reports and the computed scale collapses to ~1.
+      var style = getComputedStyle(el);
+      var canvas = fitMethodLine._canvas || (fitMethodLine._canvas = document.createElement('canvas'));
+      var ctx = canvas.getContext('2d');
+      ctx.font = style.fontStyle + ' ' + style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+      if ('letterSpacing' in ctx) ctx.letterSpacing = style.letterSpacing;
+      var natural = ctx.measureText(el.textContent).width;
+      var available = el.clientWidth;
+      if (!natural || !available) return;
+      // 0.5% short of the full row: the lines may wrap now (WCAG 1.4.12,
+      // see .our-method-item-title), and a line fitted to the exact pixel
+      // could tip over onto a second line from sub-pixel rounding.
+      document.documentElement.style.setProperty('--method-fit-scale', available / natural * 0.995);
+    }
+    methodFitWide.addEventListener('change', fitMethodLine);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitMethodLine);
+    } else {
+      window.addEventListener('load', fitMethodLine);
+    }
+  </script>
+
+  <!-- Smooth scroll (Lenis) + scroll-reveal animations (GSAP ScrollTrigger) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      var reveals = document.querySelectorAll('[data-reveal], [data-reveal-item]');
+
+      // Graceful fallback: if GSAP failed to load, just show everything.
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+        reveals.forEach(function (el) { el.style.opacity = 1; el.style.transform = 'none'; });
+        return;
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // --- prefers-reduced-motion: no smooth scrolling, no slide-in reveals
+      // and no looping card animations — everything is shown in place at
+      // once, each card on its first frame. ---
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) {
+        reveals.forEach(function (el) { el.style.opacity = 1; });
+      }
+
+      // --- Smooth scroll via Lenis, driven by the GSAP ticker (skip on touch
+      // and under reduced motion) ---
+      var isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+      if (!isTouch && !reduceMotion && typeof Lenis !== 'undefined') {
+        var lenis = new Lenis({ lerp: 0.1, smoothWheel: true, smoothTouch: false });
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      // CSS-style cubic-bezier(x1, y1, x2, y2) as a t -> progress function,
+      // via Newton-Raphson — Lenis takes a plain easing function, not a
+      // bezier string. ease-in-out-ish curve so the scroll ramps up, not
+      // just decelerates in.
+      function cubicBezier(x1, y1, x2, y2) {
+        function a(p1, p2) { return 1 - 3 * p2 + 3 * p1; }
+        function b(p1, p2) { return 3 * p2 - 6 * p1; }
+        function c(p1) { return 3 * p1; }
+        function bezier(t, p1, p2) { return ((a(p1, p2) * t + b(p1, p2)) * t + c(p1)) * t; }
+        function slope(t, p1, p2) { return 3 * a(p1, p2) * t * t + 2 * b(p1, p2) * t + c(p1); }
+        return function (x) {
+          var t = x;
+          for (var i = 0; i < 8; i++) {
+            var s = slope(t, x1, x2);
+            if (s === 0) break;
+            t -= (bezier(t, x1, x2) - x) / s;
+          }
+          return bezier(t, y1, y2);
+        };
+      }
+      var scrollEasing = cubicBezier(0.76, 0, 0.24, 1);
+
+      // --- In-page anchor links scroll to their target section. Routed
+      // through Lenis (when active) instead of the native jump, since a
+      // raw hash-jump fights Lenis's own scroll-position tracking. ---
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        var hash = link.getAttribute('href');
+        if (hash.length < 2) return; // bare "#" placeholders — not real anchors
+        var target = document.querySelector(hash);
+        if (!target) return;
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          // Keyboard and screen-reader users continue from the section they
+          // jumped to: focus moves there (preventScroll, so it doesn't fight
+          // the smooth scroll below). Sections aren't focusable on their own,
+          // so they get tabindex="-1" — focusable by script, not by Tab.
+          if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+          target.focus({ preventScroll: true });
+          if (typeof lenis !== 'undefined' && lenis) {
+            lenis.scrollTo(target, { duration: 1.5, easing: scrollEasing, lock: true });
+          } else {
+            target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+          }
+        });
+      });
+
+      // --- Single-element reveals: fade + slide up when entering the viewport
+      // (Clients logo cells have their own, later and slower, trigger below) ---
+      gsap.utils.toArray('[data-reveal]:not(.client)').forEach(function (el) {
+        if (reduceMotion) return;
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 85%',
+          once: true,
+          onEnter: function () {
+            // fromTo so the slide-up works without a transform in the CSS base,
+            // and clearProps removes the leftover transform afterwards — a
+            // lingering transform would create a stacking context and break the
+            // mix-blend-mode theme inversion.
+            gsap.fromTo(el,
+              { opacity: 0, y: 30 },
+              { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', clearProps: 'transform' }
+            );
+          }
+        });
+      });
+
+      // --- Moving parts of the three card illustrations. Positions are in
+      // the artwork's viewBox units, turned into px against the container's
+      // size and applied with the `translate` property, not left/top: a
+      // translate is composited, while left/top made the browser redo layout
+      // for every moving part on every frame. The parts' own CSS `transform`
+      // (the centring on the point) still applies on top of it. The container
+      // size is cached and refreshed by a ResizeObserver, so a frame never
+      // has to measure anything. Browsers without `translate` (Safari < 14.1)
+      // keep left/top, in the same px. ---
+      var HAS_TRANSLATE = 'translate' in document.documentElement.style;
+
+      // Clears the markup's static left/top, so the translate measures from
+      // the container's corner.
+      function anchorTopLeft(el) {
+        if (!HAS_TRANSLATE) return;
+        el.style.left = '0px';
+        el.style.top = '0px';
+      }
+
+      function placeAt(el, xPx, yPx) {
+        if (HAS_TRANSLATE) {
+          el.style.translate = xPx + 'px ' + yPx + 'px';
+        } else {
+          el.style.left = xPx + 'px';
+          el.style.top = yPx + 'px';
+        }
+      }
+
+      // Returns a live { w, h } of the container's padding box (what its
+      // absolutely positioned children measure from); calls onResize after
+      // each change so the current frame can be redrawn at the new size.
+      function watchSize(container, onResize) {
+        var box = { w: container.clientWidth, h: container.clientHeight };
+        if ('ResizeObserver' in window) {
+          new ResizeObserver(function () {
+            box.w = container.clientWidth;
+            box.h = container.clientHeight;
+            onResize();
+          }).observe(container);
+        }
+        return box;
+      }
+
+      // --- ROAS stat chart: marker + tooltip ping-pong along the real
+      // curve, forever, once the card is in view. The path is read via the
+      // SVG geometry API (getPointAtLength), not re-derived — so the marker
+      // is always exactly on the line at every progress value, not just at
+      // the one point we hand-measured for the static layout. A point's
+      // value is a straight-line reading of its height (see valueAt below).
+      function initStatChart(chart) {
+        var path = chart.querySelector('.insight-chart__path');
+        var marker = chart.querySelector('.insight-chart__marker');
+        var tooltip = chart.querySelector('.insight-chart__tooltip');
+        var labelValue = chart.querySelector('.insight-chart__label-value');
+        if (!path || !marker || !tooltip || !labelValue) return;
+
+        var VB_WIDTH = 480;
+        var VB_HEIGHT = 300;
+        var length = path.getTotalLength();
+
+        // Value scale (the client's brief): the marker's first stop, the
+        // curve's low point, reads under 50%; its peak near the top-right end
+        // reads a ROAS over 200%. Linear in between on the point's height —
+        // higher on the card, higher ROAS — so each point of the line has one
+        // reading. Both ends are measured off the path itself, not
+        // hand-placed.
+        var ROAS_LOW = 38;   // % at LOW_T
+        var ROAS_HIGH = 236; // % at PEAK_T
+        var LOW_T = 0.20;    // the curve's low point (progress along it, 0-1)
+        var PEAK_T = 0.98;   // near the top-right end, clear of the card edge
+        var yLow = path.getPointAtLength(LOW_T * length).y;
+        var yHigh = path.getPointAtLength(PEAK_T * length).y;
+        function valueAt(y) {
+          return ROAS_LOW + (yLow - y) * (ROAS_HIGH - ROAS_LOW) / (yLow - yHigh);
+        }
+
+        // Whole percents, no decimals ("38%", "236%"). The digits are
+        // tabular (font-variant-numeric in CSS), so only the number of
+        // digits changes the width — and the tooltip's width is locked below.
+        function formatValue(value) {
+          return Math.round(value) + '%';
+        }
+
+        // Set up below, once the tooltip's width is locked: the chart box's
+        // size and half the tooltip's width, both cached — reading them in
+        // render(), right after writing the new text and position, forced a
+        // full layout in the middle of every frame.
+        var box, tooltipHalf;
+        var currentT = 0;
+        var lastText = '';
+
+        function render(t) {
+          currentT = t;
+          var pt = path.getPointAtLength(t * length);
+          var x = pt.x / VB_WIDTH * box.w;
+          var y = pt.y / VB_HEIGHT * box.h;
+
+          placeAt(marker, x, y);
+
+          var numText = formatValue(valueAt(pt.y));
+          if (numText !== lastText) {
+            lastText = numText;
+            tooltip.textContent = numText;
+            labelValue.textContent = numText; // the " ROAS" suffix is static markup, not rewritten every frame
+          }
+
+          // The path runs close to the card's left/right edges, closer than
+          // half the tooltip's own width — centered on the marker there it
+          // would push past .insight-image's overflow: hidden and clip the
+          // pill. Clamp so it stays fully inside the card at every point on
+          // the curve while still tracking the marker's true (unclamped)
+          // position vertically. The width is fixed (locked below), so its
+          // half is known without measuring.
+          var clampedX = Math.min(Math.max(x, tooltipHalf), box.w - tooltipHalf);
+          placeAt(tooltip, clampedX, y);
+        }
+
+        // Waypoint sequence (progress along the curve, 0-1), each one held
+        // for a beat before the next leg — not a plain back-and-forth: from
+        // under 50% over the bump and the dip up to the peak over 200%, then
+        // back to the start.
+        // WAYPOINTS[0] is also the resting position while off-screen/before
+        // the timeline starts. cubicBezier() is the same helper the Lenis
+        // scroll setup above builds its easing function with — reused here
+        // as CSS's own default `ease` curve, so no extra GSAP ease plugin is
+        // needed for it.
+        var WAYPOINTS = [LOW_T, 0.50, 0.77, PEAK_T, LOW_T];
+        var TRAVEL_DURATION = 2;
+        var HOLD_DURATION = 1;
+        var travelEase = cubicBezier(0.25, 0.1, 0.25, 1);
+
+        // Lock the tooltip to one fixed width — the widest it's ever asked
+        // to be over the cycle — so it doesn't visibly resize every frame
+        // as the digit count / minus sign changes. Every travel leg only
+        // ever crosses progress values between WAYPOINTS' own min and max
+        // (easing changes speed, not which points on the path get visited),
+        // so sampling that single continuous range covers every value the
+        // cycle can actually produce — measured against the real rendered
+        // text (font, padding, everything) rather than a guessed px number.
+        (function lockTooltipWidth() {
+          var minT = Math.min.apply(null, WAYPOINTS);
+          var maxT = Math.max.apply(null, WAYPOINTS);
+          var widest = 0;
+          var STEPS = 400;
+          for (var i = 0; i <= STEPS; i++) {
+            var t = minT + (maxT - minT) * (i / STEPS);
+            var pt = path.getPointAtLength(t * length);
+            tooltip.textContent = formatValue(valueAt(pt.y));
+            widest = Math.max(widest, tooltip.offsetWidth);
+          }
+          // In em, not px: the pill's font and padding scale with the card
+          // (--ill), so the locked width has to scale with them on resize.
+          tooltip.style.width = (widest / parseFloat(getComputedStyle(tooltip).fontSize)) + 'em';
+        })();
+
+        anchorTopLeft(marker);
+        anchorTopLeft(tooltip);
+        tooltipHalf = tooltip.offsetWidth / 2;
+        box = watchSize(chart, function () {
+          tooltipHalf = tooltip.offsetWidth / 2;
+          render(currentT);
+        });
+
+        // Reduced motion: the chart stands still on its peak — the figure
+        // the card is about — instead of its first stop.
+        render(reduceMotion ? PEAK_T : WAYPOINTS[0]);
+
+        ScrollTrigger.create({
+          trigger: chart,
+          start: 'top 85%',
+          once: true,
+          onEnter: function () {
+            chart.classList.add('is-in-view');
+            if (reduceMotion) return; // stays on the peak (see above)
+            var progress = { t: WAYPOINTS[0] };
+            var tl = gsap.timeline({ repeat: -1 });
+            window.__motion.register(tl, chart);
+            for (var i = 0; i < WAYPOINTS.length - 1; i++) {
+              tl.to({}, { duration: HOLD_DURATION }); // hold at WAYPOINTS[i]
+              tl.to(progress, {
+                t: WAYPOINTS[i + 1],
+                duration: TRAVEL_DURATION,
+                ease: travelEase,
+                onUpdate: function () { render(progress.t); }
+              });
+            }
+          }
+        });
+      }
+      document.querySelectorAll('.insight-chart').forEach(initStatChart);
+
+      // --- "Institutional Marketing Discipline" sliders: a cursor visits
+      // each of the 4 thumbs in turn and drags it to a new value along its
+      // track. One full loop is 2 passes over the 4 sliders (8 drags) — one
+      // out to hand-picked "random" values, one back to each slider's
+      // original value — after which the timeline repeats forever.
+      // Reuses the stat chart's cubicBezier ease and its fly/settle rhythm;
+      // unlike the chart, position is driven by x/y (not a path length),
+      // since each thumb only ever moves horizontally along its own fixed
+      // line.
+      function initSliders(container) {
+        var lines = container.querySelectorAll('.insight-sliders__line');
+        var thumbs = container.querySelectorAll('.insight-sliders__thumb');
+        var cursor = container.querySelector('.insight-sliders__cursor');
+        if (!lines.length || !thumbs.length || !cursor) return;
+
+        var VB_WIDTH = 480;
+        var VB_HEIGHT = 300;
+        var LINE_X1 = 30;
+        var LINE_X2 = 450;
+        var LINE_Y = [72, 124, 176, 228]; // must match the <line> y1/y2 above
+
+        // Each slider's starting value (matches the static mockup) and the
+        // hand-picked "random" value the cursor drags it to on pass 1 —
+        // fractions (0-1) along the track, not generated at runtime, so the
+        // motion is reviewable/reproducible.
+        var SLIDERS = [
+          { initial: 0.37, target: 0.82 },
+          { initial: 0.69, target: 0.15 },
+          { initial: 0.55, target: 0.88 },
+          { initial: 0.16, target: 0.60 }
+        ];
+
+        function pointFor(i, frac) {
+          return { x: LINE_X1 + frac * (LINE_X2 - LINE_X1), y: LINE_Y[i] };
+        }
+
+        // Current positions in viewBox units, kept so a resize can redraw
+        // the frame that's on screen.
+        var thumbX = SLIDERS.map(function (s, i) { return pointFor(i, s.initial).x; });
+        var cursorAt = { x: 0, y: 0 };
+
+        function drawThumb(i) {
+          placeAt(thumbs[i], thumbX[i] / VB_WIDTH * box.w, LINE_Y[i] / VB_HEIGHT * box.h);
+        }
+        function placeThumbX(i, x) {
+          thumbX[i] = x;
+          drawThumb(i);
+        }
+        function placeCursor(x, y) {
+          cursorAt.x = x;
+          cursorAt.y = y;
+          placeAt(cursor, x / VB_WIDTH * box.w, y / VB_HEIGHT * box.h);
+        }
+
+        Array.prototype.forEach.call(thumbs, anchorTopLeft);
+        anchorTopLeft(cursor);
+        var box = watchSize(container, function () {
+          SLIDERS.forEach(function (s, i) { drawThumb(i); });
+          placeCursor(cursorAt.x, cursorAt.y);
+        });
+
+        SLIDERS.forEach(function (s, i) { drawThumb(i); });
+        // The cursor rests on the LAST slider's thumb — which is exactly
+        // where the cycle ends, since pass 2's final drag returns that thumb
+        // to its initial value. A repeating GSAP timeline snaps its targets
+        // back to their recorded start values at the loop point, so resting
+        // anywhere else (the first slider, say) made the cursor teleport
+        // there instead of flying; ending where it starts makes that snap a
+        // no-op and the loop one continuous motion.
+        var LAST = SLIDERS.length - 1;
+        var restPoint = pointFor(LAST, SLIDERS[LAST].initial);
+        placeCursor(restPoint.x, restPoint.y);
+
+        var FLIGHT_DURATION = 0.6; // cursor travel between sliders, no thumb attached
+        var DRAG_DURATION = 1;     // dragging a thumb to its new value
+        var GRAB_PAUSE = 0.2;      // brief settle once the cursor reaches a thumb
+        var ease = cubicBezier(0.25, 0.1, 0.25, 1);
+
+        ScrollTrigger.create({
+          trigger: container,
+          start: 'top 85%',
+          once: true,
+          onEnter: function () {
+            container.classList.add('is-in-view');
+            if (reduceMotion) return; // stays on its first frame
+
+            var current = SLIDERS.map(function (s) { return s.initial; });
+            var cursorState = { x: restPoint.x, y: restPoint.y };
+            var tl = gsap.timeline({ repeat: -1 });
+            window.__motion.register(tl, container);
+
+            function runPass(targets) {
+              SLIDERS.forEach(function (s, i) {
+                var from = pointFor(i, current[i]);
+                var to = pointFor(i, targets[i]);
+
+                tl.to(cursorState, {
+                  x: from.x, y: from.y,
+                  duration: FLIGHT_DURATION,
+                  ease: ease,
+                  onUpdate: function () { placeCursor(cursorState.x, cursorState.y); }
+                });
+                tl.to({}, { duration: GRAB_PAUSE });
+                tl.to(cursorState, {
+                  x: to.x, y: to.y,
+                  duration: DRAG_DURATION,
+                  ease: ease,
+                  onUpdate: function () {
+                    placeCursor(cursorState.x, cursorState.y);
+                    placeThumbX(i, cursorState.x);
+                  }
+                });
+                current[i] = targets[i];
+              });
+            }
+
+            runPass(SLIDERS.map(function (s) { return s.target; }));  // pass 1: out to the new values
+            runPass(SLIDERS.map(function (s) { return s.initial; })); // pass 2: back to the starting values
+          }
+        });
+      }
+      document.querySelectorAll('.insight-sliders').forEach(initSliders);
+
+      // --- "Private Equity Logic for Digital Growth" scatter: 20 dots on
+      // the grid hold three states — the mockup's own random scatter, then
+      // two upward trends, the second tighter and steeper — and cycle
+      // scatter -> loose trend -> tight trend -> scatter, forever. Ending on
+      // the state it starts from is what keeps the repeat seamless. Dots are
+      // matched to target slots without preserving their left-to-right
+      // order, so paths cross and a rebuild reads as data reshuffling rather
+      // than sliding. Same cubicBezier ease as the other two cards; each dot
+      // sets off a beat after the one before it instead of the whole cloud
+      // moving as one block.
+      function initScatter(container) {
+        var dots = container.querySelectorAll('.insight-scatter__dot');
+        if (!dots.length) return;
+
+        var VB_WIDTH = 480;
+        var VB_HEIGHT = 300;
+
+        // [x, y] per dot in viewBox units, one array per state. STATES[0]
+        // mirrors the inline left/top in the markup above.
+        var STATES = [
+          [
+            [74, 212], [77.5, 172.9], [101.7, 212], [115.5, 239.6],
+            [197.1, 223.1], [210.9, 154], [224.8, 181.7], [252.4, 223.1],
+            [266.3, 181.7], [269.7, 142.7], [283.6, 73.5], [293.9, 181.7],
+            [297.4, 101.2], [307.7, 209.3], [325.1, 142.7], [335.4, 237],
+            [338.9, 101.2], [366.6, 101.2], [380.4, 128.8], [408.1, 156.5]
+          ],
+          [
+            [244.5, 120], [287.6, 117.1], [66.8, 212.6], [306, 121.5],
+            [37.9, 225.2], [125.3, 207.5], [190.3, 144.2], [398.8, 81.2],
+            [442.1, 89.2], [158.2, 193.2], [137, 173.5], [80.6, 211.6],
+            [232.1, 160], [429.8, 112.3], [357.3, 115.9], [378.3, 109.5],
+            [96.1, 199.9], [272.4, 114.8], [216.8, 186.5], [334.6, 134.4]
+          ],
+          [
+            [141, 188.7], [63.3, 224.5], [210.9, 162.8], [422.2, 76.8],
+            [401.3, 78.5], [171.5, 179], [100.7, 219.7], [437.3, 70.8],
+            [295.3, 122.8], [225.4, 153.3], [249.5, 151.2], [381.3, 91.5],
+            [272.7, 130], [357.2, 104.1], [314.6, 112], [118.3, 199.8],
+            [38.5, 234.9], [334.6, 114], [80.6, 216.3], [188.1, 171.6]
+          ]
+        ];
+
+        var HOLD_DURATION = 1;   // beat spent resting in each state
+        var MOVE_DURATION = 1.2; // one dot's travel between states
+        var DOT_STAGGER = 0.03;  // offset between neighbouring dots setting off
+        var ease = cubicBezier(0.25, 0.1, 0.25, 1);
+
+        var pos = STATES[0].map(function (p) { return { x: p[0], y: p[1] }; });
+        function renderAll() {
+          for (var i = 0; i < pos.length; i++) {
+            placeAt(dots[i], pos[i].x / VB_WIDTH * box.w, pos[i].y / VB_HEIGHT * box.h);
+          }
+        }
+        Array.prototype.forEach.call(dots, anchorTopLeft);
+        var box = watchSize(container, renderAll);
+        renderAll();
+
+        ScrollTrigger.create({
+          trigger: container,
+          start: 'top 85%',
+          once: true,
+          onEnter: function () {
+            container.classList.add('is-in-view');
+            if (reduceMotion) return; // stays on its first frame
+
+            // One render pass for the whole cloud per frame, driven off the
+            // timeline rather than per-tween, since a staggered tween fans
+            // out into one sub-tween per dot.
+            var tl = gsap.timeline({ repeat: -1, onUpdate: renderAll });
+            window.__motion.register(tl, container);
+
+            [1, 2, 0].forEach(function (stateIndex) {
+              var target = STATES[stateIndex];
+              tl.to({}, { duration: HOLD_DURATION });
+              tl.to(pos, {
+                x: function (i) { return target[i][0]; },
+                y: function (i) { return target[i][1]; },
+                duration: MOVE_DURATION,
+                ease: ease,
+                stagger: DOT_STAGGER
+              });
+            });
+          }
+        });
+      }
+      document.querySelectorAll('.insight-scatter').forEach(initScatter);
+
+      // --- Vector-animation gating for .insight-anim artwork slots: adds
+      // .is-in-view once one scrolls into frame, so its CSS @keyframes loops
+      // (defined in style.css, scoped per .insight-anim--* modifier) start
+      // on entrance instead of running continuously off-screen. All three
+      // insight cards currently run bespoke JS animations that wire their
+      // own triggers above, so this matches nothing today — it stays as the
+      // hook for pasted-in vector artwork. ---
+      gsap.utils.toArray('.insight-anim[data-anim]').forEach(function (el) {
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 85%',
+          once: true,
+          onEnter: function () { el.classList.add('is-in-view'); }
+        });
+      });
+
+      // --- Clients names: one reveal for the whole list. Once the top of the
+      // list is a quarter of the screen up from the bottom, every name fades
+      // up in a single wave running top to bottom, and it plays to the end
+      // whatever the scroll does after that — not name by name as each one
+      // scrolls in. The wave follows where the names sit on screen, not page
+      // order (which runs down one column, then the next): names are sorted
+      // by height, left to right within a height, 0.08s apart, 1.2s each. ---
+      var clientsList = document.querySelector('.clients-list');
+      if (clientsList && !reduceMotion) {
+        ScrollTrigger.create({
+          trigger: clientsList,
+          start: 'top 75%',
+          once: true,
+          onEnter: function () {
+            var names = gsap.utils.toArray('.client[data-reveal]', clientsList).map(function (el) {
+              var r = el.getBoundingClientRect();
+              return { el: el, top: Math.round(r.top), left: r.left };
+            });
+            names.sort(function (a, b) { return a.top - b.top || a.left - b.left; });
+            var els = names.map(function (n) { return n.el; });
+            // Each name on its own layer while it rises, so the rise stays
+            // smooth (sub-pixel) even if the theme flips mid-wave; dropped
+            // once every name is at rest.
+            gsap.set(els, { willChange: 'transform, opacity' });
+            gsap.fromTo(els,
+              { opacity: 0, y: 30 },
+              {
+                opacity: 1, y: 0, duration: 1.2, stagger: 0.08, ease: 'power2.out', clearProps: 'transform',
+                onComplete: function () { gsap.set(els, { willChange: 'auto' }); }
+              }
+            );
+          }
+        });
+      }
+
+      // --- Grouped reveals: items cascade in with a stagger ---
+      gsap.utils.toArray('[data-reveal-group]').forEach(function (group) {
+        if (reduceMotion) return;
+        var items = group.querySelectorAll('[data-reveal-item]');
+        var cols = parseInt(group.getAttribute('data-reveal-cols'), 10) || 1;
+        // With multiple columns (e.g. the comparison grid) stagger by ROW only,
+        // so items on the same line appear synchronously and rows cascade down.
+        var stagger = cols > 1
+          ? { grid: [Math.ceil(items.length / cols), cols], axis: 'y', each: 0.15, from: 0 }
+          : 0.12;
+        ScrollTrigger.create({
+          trigger: group,
+          start: 'top 85%',
+          once: true,
+          onEnter: function () {
+            gsap.fromTo(items,
+              { opacity: 0, y: 30 },
+              { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: stagger, clearProps: 'transform' }
+            );
+          }
+        });
+      });
+
+      // --- "Our Method" lines: slide in from alternating sides on the way
+      // down, and slide back out if you scroll back up past them (unlike
+      // the once-only reveals above). Mirrors the Thoma Bravo "at a glance"
+      // stat entrance. toggleActions: play on enter, ignore leaving forward,
+      // ignore re-entering from below, reverse only on leaving back upward.
+      gsap.utils.toArray('.our-method-item').forEach(function (item, i) {
+        if (reduceMotion) return; // lines simply stay in place
+        var tween = gsap.fromTo(item,
+          { x: i % 2 === 0 ? '-15%' : '15%', opacity: 0 },
+          { x: '0%', opacity: 1, duration: 0.8, ease: 'power2.out', paused: true }
+        );
+        // Same as toggleActions 'play none none reverse', written out so the
+        // reverse can be skipped for a line that holds keyboard focus.
+        ScrollTrigger.create({
+          trigger: item,
+          // Further up the viewport than the once-only reveals above
+          // (top 85%): that trigger point sits right at the bottom
+          // edge, so the reverse (scrolling back up) played while the
+          // line was already almost off-screen and went unnoticed.
+          start: 'top 60%',
+          onEnter: function () { tween.play(); },
+          onLeaveBack: function () {
+            if (!item.contains(document.activeElement)) tween.reverse();
+          }
+        });
+        // Tab can land on a line before it reaches 60% of the screen (the
+        // browser scrolls a focused element only up to the bottom edge),
+        // which left it focused at opacity 0 — play it in on focus.
+        item.addEventListener('focusin', function () { tween.play(); });
+      });
+
+      ScrollTrigger.refresh();
+    });
+  </script>
 </body>
 </html>
