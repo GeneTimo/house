@@ -421,27 +421,14 @@ body.theme-light .theme-bg {
   line-height: 0.95;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  /* Dark-theme colour only, no colour transition: seventeen big names
-     repainted every frame for the second the theme flips made the scroll
-     stutter. The light-theme colour is a dark clone inside each name,
-     crossfaded via opacity (.theme-overlay-text). */
-  color: #fafafa;
+  /* The theme colour: the names are only ever seen on the light theme
+     now (see .clients-title). */
+  color: var(--fg);
   /* Names rest muted and light up to full on hover, like the nav links
-     (0.6 → 1). Opacity rather than a grey, so it mutes both themes: the
-     clone sits inside the name and is muted along with it. On the inner
-     span, not on .client: the scroll reveal leaves an inline opacity on
-     .client that would beat these rules. */
+     (0.6 → 1). On the inner span, not on .client: the scroll reveal leaves
+     an inline opacity on .client that would beat these rules. */
   opacity: 0.6;
   transition: opacity 0.3s ease;
-}
-
-/* The dark clone inside each name (.theme-overlay-text) stays on its own
-   compositor layer for good, not only while it fades. When the layer
-   appeared just for the theme flip, the browser moved the names onto new
-   layers mid-flip and back after it: the letters shifted a pixel and back,
-   and names still rising in moved in whole-pixel steps. */
-.client-name > .theme-overlay-text {
-  will-change: opacity;
 }
 
 /* Mouse/trackpad only — on touch a tap would leave the name lit. The ">"
@@ -1076,12 +1063,10 @@ body.theme-light .theme-bg {
   transition: var(--theme-transition);
 }
 
-/* Same look, other recolouring: the Clients heading is on screen when the
-   theme flips, so it keeps the dark-theme colour and a cloned overlay
-   crossfades the light one in (.theme-overlay-text) — no repaint. Our
-   Method is only ever seen on the light theme. */
+/* Clients now sit in the light part of the page (after the Thesis), never
+   on screen while the theme flips: plain theme colour, no crossfaded
+   overlay copy (which kept 34 extra compositor layers alive). */
 .clients-title {
-  color: #fafafa;
   transition: none;
   text-wrap: balance;
 }
@@ -3091,6 +3076,303 @@ button:focus-visible,
   }
 }
 
+
+/* ==========================================================================
+   Founder's Thesis (after the Venn diagram, before Clients). A black panel
+   sized like the Compare box. Top: the first paragraph as a statement in
+   wide-tracked Jost caps (its words light up on scroll, script after the
+   section) and "House of ROI is the correction." Bottom: a warm panel with
+   the letter in two columns and the founder's photo straddling its top
+   edge.
+   Colours are fixed (not --fg): the panel looks the same in either theme.
+   ========================================================================== */
+/* Wider than the Compare box, as in the approved design: 40/1440 from the
+   screen edges (1360px on a 1440 screen), at most 1440 - 80. */
+.thesis {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: calc(var(--base) * 40 / 1440) calc(var(--base) * 40 / 1440)
+    calc(var(--base) * 80 / 1440);
+}
+
+.thesis-box {
+  overflow: hidden;
+  background-color: #000000;
+  border-radius: calc(var(--base) * 32 / 1440);
+}
+
+.thesis-intro {
+  padding: calc(var(--base) * 140 / 1440) calc(var(--base) * 120 / 1440)
+    calc(var(--base) * 200 / 1440);
+  text-align: center;
+}
+
+.thesis-label {
+  margin-bottom: max(32px, calc(var(--base) * 64 / 1440));
+  font-family: "Jost", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #fafafa;
+}
+
+.thesis-statement,
+.thesis-correction {
+  max-width: 960px;
+  margin: 0 auto;
+  font-family: "Jost", sans-serif;
+  font-weight: 300;
+  font-size: 30px;
+  line-height: 180%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fafafa;
+}
+
+.thesis-correction {
+  margin-top: max(24px, calc(var(--base) * 48 / 1440));
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+/* Line-by-line entrance of the two statements (see the script after the
+   section): hidden until the script has split the text into lines, then
+   each line — and, after the opening one, "House of ROI is the
+   correction." — fades up from 30px in turn. */
+.thesis-line {
+  display: block;
+}
+
+.js .thesis-reveal:not(.is-lined),
+.js .thesis-statement:not(.is-lined) ~ .thesis-correction {
+  visibility: hidden;
+}
+
+.js .thesis-reveal.is-lined .thesis-line,
+.js .thesis-statement.is-lined ~ .thesis-correction {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.45s cubic-bezier(0.33, 1, 0.68, 1) var(--d, 0s),
+    transform 0.45s cubic-bezier(0.33, 1, 0.68, 1) var(--d, 0s);
+}
+
+.js .thesis-reveal.is-in .thesis-line,
+.js .thesis-statement.is-in ~ .thesis-correction {
+  opacity: 1;
+  transform: none;
+}
+
+/* The warm panel: the portrait's column (empty in the grid — the picture
+   is positioned in it) and the letter's two columns. */
+.thesis-letter {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: calc(var(--base) * 64 / 1440);
+  padding: calc(var(--base) * 120 / 1440) calc(var(--base) * 80 / 1440)
+    calc(var(--base) * 120 / 1440) 0;
+  background: linear-gradient(115deg, #e4dfd9 0%, #cfc9c2 100%);
+}
+
+/* The photo as it was taken, in a 4:5 frame in the first column,
+   straddling the panel's top edge (its top part on the black, the rest on
+   the warm panel), with the founder's name and role under it. */
+.thesis-figure {
+  position: absolute;
+  left: calc(var(--base) * 64 / 1440);
+  top: calc(var(--base) * -120 / 1440);
+  width: 26%;
+}
+
+.thesis-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.thesis-col:nth-of-type(1) { grid-column: 2; }
+.thesis-col:nth-of-type(2) { grid-column: 3; }
+
+.thesis-col p {
+  font-family: "Jost", sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 172%;
+  color: #0a0a0a;
+}
+
+.thesis-col p + p {
+  margin-top: 24px;
+}
+
+.thesis-signature {
+  margin-top: 20px;
+}
+
+.thesis-name {
+  display: block;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 20px;
+  line-height: 130%;
+  color: #0a0a0a;
+}
+
+/* 70%: 6.2:1 on the panel's lighter end, 5.1:1 on the darker. */
+.thesis-role {
+  display: block;
+  margin-top: 4px;
+  font-family: "Jost", sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 140%;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.7);
+}
+
+/* Clients now follow the Thesis (in the light part of the page) and lead
+   into Rules of the House. */
+.clients {
+  padding: calc(var(--base) * 120 / 1440) 0 calc(var(--base) * 80 / 1440);
+}
+
+/* Below 1200px (zoomed desktops, tablets, phones on their side) the two
+   columns get too narrow beside the portrait: the portrait moves on top of
+   the warm panel, still stepping out of it onto the black, and the letter
+   follows in one column of a comfortable measure. */
+@media (max-width: 1199px) {
+  /* flow-root: the portrait's negative top margin must lift the portrait
+     out of the panel, not collapse into the panel's own margin and move
+     the whole panel up. */
+  .thesis-letter {
+    display: flow-root;
+    padding: 0 max(24px, calc(var(--base) * 80 / 1440)) 64px;
+  }
+
+  /* The cut-out ends at the jacket: it fades into the panel instead of
+     stopping on a hard line. */
+  .thesis-figure {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(320px, 50%);
+    margin: -140px auto 48px;
+    text-align: center;
+  }
+
+  .thesis-col {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .thesis-col:nth-of-type(2) {
+    margin-top: 24px;
+  }
+
+  .thesis-intro {
+    padding-bottom: 180px;
+  }
+}
+
+/* Phones: the box as the Compare box there (16px from the screen edge),
+   the statement in smaller caps. */
+@media (max-width: 639px) {
+  .thesis {
+    padding: 16px var(--gutter) 24px;
+  }
+
+  .thesis-box {
+    width: calc(100% + 16px);
+    margin-left: -8px;
+    border-radius: 24px;
+  }
+
+  .thesis-intro {
+    padding: 56px clamp(20px, 6vw, 24px) 140px;
+  }
+
+  .thesis-label {
+    font-size: 12px;
+  }
+
+  .thesis-statement,
+  .thesis-correction {
+    font-size: clamp(16px, 4.6vw, 20px);
+    line-height: 175%;
+    letter-spacing: 0.06em;
+  }
+
+  .thesis-letter {
+    padding: 0 clamp(20px, 6vw, 24px) 48px;
+  }
+
+  .thesis-figure {
+    width: min(240px, 66%);
+    margin: -90px auto 32px;
+  }
+
+  .clients {
+    padding: 56px 0 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .thesis-reveal.is-lined .thesis-line,
+  .js .thesis-statement.is-lined ~ .thesis-correction {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Venn diagram, for now: the circles show only their names. No text on
+   hover or focus (the circles are no longer focusable), and no list of the
+   descriptions on phones. The descriptions stay in the markup, hidden, to
+   come back later.
+   ========================================================================== */
+.venn-circle-desc {
+  display: none;
+}
+
+.venn-circle:hover,
+.venn-circle:focus-within {
+  z-index: auto;
+  border-color: color-mix(in srgb, var(--fg) 30%, transparent);
+  background-color: transparent;
+}
+
+.venn-circle:hover .venn-circle-title,
+.venn-circle:focus-within .venn-circle-title {
+  opacity: 1;
+}
+
+/* Phones on their side: no text column beside the diagram any more —
+   the diagram alone, centred. */
+@media (min-width: 640px) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
+  .pillars-inner {
+    display: block;
+  }
+
+  .venn {
+    width: min(380px, 56%);
+    margin: -16px auto -48px;
+  }
+}
+
+/* No paragraph ends on a word left alone on its last line: the browser
+   re-wraps the last lines (Chrome, Edge, Safari), and in the markup every
+   paragraph's last two words are tied with a no-break space, for every
+   browser and width. */
+p,
+li {
+  text-wrap: pretty;
+}
 
 /* Preview only: a small fixed label marking the staging copy. Not part of
    the live stylesheet — leave it out when carrying changes over. */
